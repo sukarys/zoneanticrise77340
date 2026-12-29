@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zoneanticrise77340</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#f6f1e7;
+    --paper:#fffdf8;
+    --ink:#2f2a22;
+    --sub:#7a6f5d;
+    --line:#e8ddc8;
+    --brand:#3f7d52;
+    --brand-dark:#2f5f3d;
+    --accent:#e8833a;
+    --tag:#fdeedc;
+    --tag-ink:#b95f16;
+    --sale:#c0392b;
+    --radius:18px;
+    --shadow:0 4px 16px rgba(90,70,40,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ===== En-tête ===== */
+  header.hero{
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
+    color:#fff;padding:40px 0 34px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"🛒";position:absolute;right:-10px;bottom:-18px;font-size:120px;
+    opacity:.12;transform:rotate(-12deg);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:1px}
+  .hero p.sub{margin-top:6px;opacity:.9;font-size:15px}
+  .hero .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px;opacity:.95}
+  .hero .meta span::before{margin-right:6px}
+  .hero .meta .time::before{content:"🕐"}
+  .hero .meta .close::before{content:"🎄"}
+  .hero .meta .phone::before{content:"📞"}
+  .hero .meta .addr::before{content:"📍"}
+
+  /* ===== Barre d'outils ===== */
+  .toolbar{margin:26px 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .search-box{
+    flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);
+    border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);
+  }
+  .search-box input{
+    border:none;outline:none;background:transparent;font-size:15px;width:100%;
+    font-family:inherit;color:var(--ink);
+  }
+  .search-box .icon{opacity:.5}
+  .count{font-size:13px;color:var(--sub);white-space:nowrap}
+
+  /* ===== Catégories ===== */
+  .cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .cats button{
+    border:1px solid var(--line);background:var(--paper);color:var(--sub);
+    padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;
+    transition:all .15s;
+  }
+  .cats button:hover{border-color:var(--brand);color:var(--brand)}
+  .cats button.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:500}
+
+  /* ===== Grille produits ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,70,40,.16)}
+  .card .emoji{font-size:40px;line-height:1}
+  .card .name{font-weight:700;font-size:16px}
+  .card .spec{font-size:13px;color:var(--sub)}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:12px;color:var(--tag-ink);background:var(--tag);padding:2px 9px;border-radius:8px}
+  .tag.sale{color:#fff;background:var(--sale)}
+  .tag.hot{color:#fff;background:var(--accent)}
+  .card .price-row{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px}
+  .card .price{font-size:22px;font-weight:900;color:var(--brand-dark)}
+  .card .price .cur{font-size:14px;font-weight:700}
+  .card .unit{font-size:13px;color:var(--sub)}
+  .card .old{font-size:13px;color:var(--sub);text-decoration:line-through;margin-left:4px}
+
+  .empty{
+    text-align:center;color:var(--sub);padding:60px 0;font-size:15px;
+    background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ===== Pied de page ===== */
+  footer{margin-top:40px;padding:24px 0 36px;text-align:center;color:var(--sub);font-size:13px}
+  footer .note{margin-top:6px;opacity:.8}
+
+  /* ===== Responsive / impression ===== */
+  body{overflow-x:hidden}
+  .wrap{padding:0 16px}
+  @media (max-width:560px){
+    header.hero{padding:30px 0 26px}
+    header.hero::after{font-size:80px;opacity:.08}
+    .hero h1{font-size:22px;word-break:break-all}
+    .hero p.sub{font-size:14px}
+    .hero .meta{gap:10px;font-size:13px}
+    .toolbar{margin:20px 0 14px;gap:10px}
+    .search-box{padding:11px 12px}
+    .cats{gap:8px}
+    .cats button{padding:8px 14px;font-size:13px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card{padding:14px}
+    .card .emoji{font-size:32px}
+    .card .name{font-size:15px}
+    .card .spec{font-size:12px}
+    .card .price{font-size:19px}
+  }
+  @media (max-width:380px){
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:19px}
+  }
+  @media print{
+    body{background:#fff}
+    header.hero{background:#3f7d52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .toolbar,.cats{display:none}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Zone Anticrise 77340</h1>
+    <p class="sub">Courses du quotidien · Prix justes · Tarifs du jour</p>
+    <div class="meta">
+      <span class="time">09:30 – 19:30 · Tous les jours</span>
+      <span class="close">Fermé uniquement le jour de Noël et le jour de l'An</span>
+      <span class="phone">01 70 33 06 98</span>
+      <span class="addr">Rue du Bois-Notre-Dame, 77340 Pontault-Combault</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <label class="search-box">
+      <span class="icon">🔍</span>
+      <input id="search" type="text" placeholder="Rechercher un produit…">
+    </label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <nav class="cats" id="cats"></nav>
+
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Prix indicatifs : le prix affiché en magasin fait foi ; les produits frais fluctuent selon le marché.
+    <div class="note">Page d'exemple — les produits et les tarifs peuvent être modifiés.</div>
+  </div>
+</footer>
+
+<script>
+/* ============ Données produits (à remplacer par la vraie liste) ============
+   cat : catégorie ; name : produit ; spec : conditionnement ; price : prix ;
+   old : ancien prix (optionnel) ; unit : unité ; emoji : icône ;
+   tags : hot = Populaire, sale = Promo (optionnel)                          */
+const CURRENCY = "€";
+
+const PRODUCTS = [
+  // Fruits & légumes
+  {cat:"Fruits & légumes", name:"Tomates",        spec:"~500g / barquette",  price:1.80, unit:"barq.", emoji:"🍅"},
+  {cat:"Fruits & légumes", name:"Pommes de terre",spec:"1kg / sac",          price:1.20, unit:"kg",    emoji:"🥔", tags:"hot"},
+  {cat:"Fruits & légumes", name:"Oignons",        spec:"1kg / sac",          price:1.10, unit:"kg",    emoji:"🧅"},
+  {cat:"Fruits & légumes", name:"Bananes",       spec:"~8 pièces / régime",  price:1.90, unit:"régime",emoji:"🍌", tags:"hot"},
+  {cat:"Fruits & légumes", name:"Pommes",        spec:"1kg / boîte",        price:2.60, unit:"kg",    emoji:"🍎"},
+  {cat:"Fruits & légumes", name:"Laitue",        spec:"1 pièce",            price:1.00, unit:"pièce", emoji:"🥬"},
+
+  // Riz, farine & huile
+  {cat:"Riz, farine & huile", name:"Riz long grain", spec:"5kg / sac",      price:12.90, unit:"sac",  emoji:"🍚", tags:"hot"},
+  {cat:"Riz, farine & huile", name:"Farine T55",     spec:"1kg / sac",      price:1.60, unit:"sac",  emoji:"🌾"},
+  {cat:"Riz, farine & huile", name:"Huile d'arachide",spec:"1L / bouteille",price:6.80, unit:"bouteille", emoji:"🫒"},
+  {cat:"Riz, farine & huile", name:"Nouilles chinoises", spec:"900g / paquet", price:1.90, unit:"paquet", emoji:"🍜"},
+
+  // Snacks & sec
+  {cat:"Snacks & sec", name:"Cacahuètes nature", spec:"300g / sachet",      price:2.30, unit:"sachet", emoji:"🥜"},
+  {cat:"Snacks & sec", name:"Mélange de noix",   spec:"250g / pot",         price:5.90, old:7.50, unit:"pot", emoji:"🥜", tags:"sale"},
+  {cat:"Snacks & sec", name:"Chips d'algues",    spec:"40g / paquet",       price:1.50, unit:"paquet", emoji:"🍘"},
+  {cat:"Snacks & sec", name:"Dattes",            spec:"500g / sachet",      price:4.20, unit:"sachet", emoji:"🫐"},
+
+  // Boissons
+  {cat:"Boissons", name:"Lait frais",            spec:"1L / brique",        price:1.40, unit:"brique", emoji:"🥛", tags:"hot"},
+  {cat:"Boissons", name:"Jus d'orange",         spec:"1L / bouteille",     price:2.20, unit:"bouteille", emoji:"🍊"},
+  {cat:"Boissons", name:"Eau minérale",         spec:"1,5L / bouteille",   price:0.60, old:0.80, unit:"bouteille", emoji:"💧", tags:"sale"},
+  {cat:"Boissons", name:"Thé vert",             spec:"20 sachets / boîte", price:2.80, unit:"boîte",  emoji:"🍵"},
+
+  // Épicerie & bazar
+  {cat:"Épicerie & bazar", name:"Mouchoirs",     spec:"6 paquets / lot",    price:4.90, unit:"lot",   emoji:"🧻"},
+  {cat:"Épicerie & bazar", name:"Liquide vaisselle", spec:"500ml / bouteille", price:2.10, unit:"bouteille", emoji:"🧴"},
+  {cat:"Épicerie & bazar", name:"Lessive",       spec:"2L / bouteille",     price:7.50, unit:"bouteille", emoji:"🧺"},
+  {cat:"Épicerie & bazar", name:"Sacs congélation",  spec:"Grande taille, 50 pièces / boîte", price:1.80, unit:"boîte", emoji:"🛍️"},
+];
+
+/* ============ Rendu ============ */
+const grid   = document.getElementById("grid");
+const catsEl = document.getElementById("cats");
+const search = document.getElementById("search");
+const countEl= document.getElementById("count");
+const emptyEl= document.getElementById("empty");
+
+const categories = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
+let activeCat = "Tout";
+
+function fmtPrice(n){ return n.toFixed(2); }
+
+function tagHtml(p){
+  if(!p.tags) return "";
+  const cls = p.tags === "sale" ? "sale" : "hot";
+  const txt = p.tags === "sale" ? "Promo" : "Populaire";
+  return `<span class="tag ${cls}">${txt}</span>`;
+}
+
+function render(){
+  const kw = search.value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => {
+    const okCat = activeCat === "Tout" || p.cat === activeCat;
+    const okKw  = !kw || p.name.toLowerCase().includes(kw) || p.spec.toLowerCase().includes(kw);
+    return okCat && okKw;
+  });
+
+  countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
+  emptyEl.style.display = list.length ? "none" : "block";
+
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      <div class="emoji">${p.emoji}</div>
+      <div class="name">${p.name}</div>
+      <div class="spec">${p.spec}</div>
+      <div class="tags">${tagHtml(p)}</div>
+      <div class="price-row">
+        <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(p.price)}</span>
+        <span class="unit">/ ${p.unit}</span>
+        ${p.old ? `<span class="old">${CURRENCY}${fmtPrice(p.old)}</span>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderCats(){
+  catsEl.innerHTML = categories.map(c =>
+    `<button data-cat="${c}" class="${c === activeCat ? "active" : ""}">${c}</button>`
+  ).join("");
+  catsEl.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      renderCats();
+      render();
+    });
+  });
+}
+
+search.addEventListener("input", render);
+renderCats();
+render();
+</script>
+</body>
+</html>

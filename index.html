@@ -178,9 +178,28 @@
   </div>
 </footer>
 
+<script src="cats/cat_1.js"></script>
+<script src="cats/cat_2.js"></script>
+<script src="cats/cat_3.js"></script>
+<script src="cats/cat_4a.js"></script>
+<script src="cats/cat_4b.js"></script>
+<script src="cats/cat_5.js"></script>
+<script src="cats/cat_6.js"></script>
+<script src="cats/cat_7.js"></script>
 <script>
 const CURRENCY = "€";
-const PRODUCTS = PLACEHOLDER_DATA;
+const CAT_MAP = [
+  ["Matériel de cuisine", CAT_1],
+  ["Alimentation & snacks", CAT_2],
+  ["Produits de ménage", CAT_3],
+  ["Hygiène & beauté", [...CAT_4A, ...CAT_4B]],
+  ["Parfumerie", CAT_5],
+  ["Textile & hiver", CAT_6],
+  ["Maison & loisirs", CAT_7]
+];
+const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
+  arr.map(p => ({ cat, emoji: p.emoji, name: p.name, ref: p.ref, price: p.price }))
+);
 
 const grid   = document.getElementById("grid");
 const catsEl = document.getElementById("cats");
@@ -188,7 +207,7 @@ const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const emptyEl= document.getElementById("empty");
 
-const CATS_ORDER = ["Matériel de cuisine", "Alimentation & snacks", "Produits de ménage", "Hygiène & beauté", "Parfumerie", "Textile & hiver", "Maison & loisirs"];
+const CATS_ORDER = CAT_MAP.map(c => c[0]);
 const categories = ["Tout", ...CATS_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
 let activeCat = "Tout";
 

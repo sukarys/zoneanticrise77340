@@ -178,42 +178,60 @@
 <script src="cats/cat_1d.js"></script>
 <script src="cats/cat_1e.js"></script>
 <script src="cats/cat_1f.js"></script>
+<script src="cats/cat_1g.js"></script>
+<script src="cats/cat_1h.js"></script>
+<script src="cats/cat_1i.js"></script>
+<script src="cats/cat_1j.js"></script>
+<script src="cats/cat_1k.js"></script>
+<script src="cats/cat_1l.js"></script>
 <script src="cats/cat_2a.js"></script>
 <script src="cats/cat_2b.js"></script>
+<script src="cats/cat_2c.js"></script>
 <script src="cats/cat_3a.js"></script>
 <script src="cats/cat_3b.js"></script>
 <script src="cats/cat_3c.js"></script>
+<script src="cats/cat_3d.js"></script>
+<script src="cats/cat_3e.js"></script>
+<script src="cats/cat_3f.js"></script>
 <script src="cats/cat_4a.js"></script>
 <script src="cats/cat_4b.js"></script>
 <script src="cats/cat_4c.js"></script>
 <script src="cats/cat_4d.js"></script>
-<script src="cats/cat_5.js"></script>
-<script src="cats/cat_6.js"></script>
+<script src="cats/cat_4e.js"></script>
+<script src="cats/cat_5a.js"></script>
+<script src="cats/cat_5b.js"></script>
+<script src="cats/cat_6a.js"></script>
 <script src="cats/cat_7a.js"></script>
 <script src="cats/cat_7b.js"></script>
 <script src="cats/cat_7c.js"></script>
 <script src="cats/cat_7d.js"></script>
+<script src="cats/cat_7e.js"></script>
 <script src="cats/cat_8a.js"></script>
 <script src="cats/cat_8b.js"></script>
 <script src="cats/cat_8c.js"></script>
 <script src="cats/cat_8d.js"></script>
+<script src="cats/cat_8e.js"></script>
+<script src="cats/cat_8f.js"></script>
+<script src="cats/cat_8g.js"></script>
+<script src="cats/cat_8h.js"></script>
 <script src="cats/cat_9a.js"></script>
 <script src="cats/cat_9b.js"></script>
 <script src="cats/cat_9c.js"></script>
 <script src="cats/cat_9d.js"></script>
 <script src="cats/cat_9e.js"></script>
+<script src="cats/cat_9f.js"></script>
 <script>
 const CURRENCY = "€";
 const CAT_MAP = [
-  ["Matériel de cuisine", [... CAT_1A, ... CAT_1B, ... CAT_1C, ... CAT_1D, ... CAT_1E, ... CAT_1F]],
-  ["Alimentation & snacks", [... CAT_2A, ... CAT_2B]],
-  ["Produits de ménage", [... CAT_3A, ... CAT_3B, ... CAT_3C]],
-  ["Hygiène & beauté", [... CAT_4A, ... CAT_4B, ... CAT_4C, ... CAT_4D]],
-  ["Parfumerie", CAT_5],
-  ["Textile & hiver", CAT_6],
-  ["Linge de maison", [... CAT_7A, ... CAT_7B, ... CAT_7C, ... CAT_7D]],
-  ["Maison & loisirs", [... CAT_8A, ... CAT_8B, ... CAT_8C, ... CAT_8D]],
-  ["Jouets & peluches", [... CAT_9A, ... CAT_9B, ... CAT_9C, ... CAT_9D, ... CAT_9E]]
+  ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
+  ["Alimentation & snacks", [... CAT_2a, ... CAT_2b, ... CAT_2c]],
+  ["Produits de ménage", [... CAT_3a, ... CAT_3b, ... CAT_3c, ... CAT_3d, ... CAT_3e, ... CAT_3f]],
+  ["Hygiène & beauté", [... CAT_4a, ... CAT_4b, ... CAT_4c, ... CAT_4d, ... CAT_4e]],
+  ["Parfumerie", [... CAT_5a, ... CAT_5b]],
+  ["Textile & hiver", CAT_6a],
+  ["Linge de maison", [... CAT_7a, ... CAT_7b, ... CAT_7c, ... CAT_7d, ... CAT_7e]],
+  ["Maison & loisirs", [... CAT_8a, ... CAT_8b, ... CAT_8c, ... CAT_8d, ... CAT_8e, ... CAT_8f, ... CAT_8g, ... CAT_8h]],
+  ["Jouets & peluches", [... CAT_9a, ... CAT_9b, ... CAT_9c, ... CAT_9d, ... CAT_9e, ... CAT_9f]]
 ];
 const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
   arr.map(p => ({ cat, emoji: p.emoji, name: p.name, ref: p.ref, price: p.price }))

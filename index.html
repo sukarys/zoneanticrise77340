@@ -220,6 +220,8 @@
 <script src="cats/cat_9d.js"></script>
 <script src="cats/cat_9e.js"></script>
 <script src="cats/cat_9f.js"></script>
+<script src="cats/cat_9g.js"></script>
+<script src="cats/cat_9h.js"></script>
 <script>
 const CURRENCY = "€";
 const CAT_MAP = [
@@ -231,7 +233,7 @@ const CAT_MAP = [
   ["Textile & hiver", CAT_6a],
   ["Linge de maison", [... CAT_7a, ... CAT_7b, ... CAT_7c, ... CAT_7d, ... CAT_7e]],
   ["Maison & loisirs", [... CAT_8a, ... CAT_8b, ... CAT_8c, ... CAT_8d, ... CAT_8e, ... CAT_8f, ... CAT_8g, ... CAT_8h]],
-  ["Jouets & peluches", [... CAT_9a, ... CAT_9b, ... CAT_9c, ... CAT_9d, ... CAT_9e, ... CAT_9f]]
+  ["Jouets & peluches", [... CAT_9a, ... CAT_9b, ... CAT_9c, ... CAT_9d, ... CAT_9e, ... CAT_9f, ... CAT_9g, ... CAT_9h]]
 ];
 const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
   arr.map(p => ({ cat, emoji: p.emoji, name: p.name, ref: p.ref, price: p.price }))

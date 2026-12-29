@@ -33,45 +33,46 @@
   }
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
-  header.hero{
-    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
-    color:#fff;padding:40px 0 34px;position:relative;overflow:hidden;
-  }
-  header.hero::after{
-    content:"🛒";position:absolute;right:-10px;bottom:-18px;font-size:120px;
-    opacity:.12;transform:rotate(-12deg);
-  }
-  .hero .wrap{position:relative;z-index:1}
-  .hero h1{font-size:30px;font-weight:900;letter-spacing:1px}
-  .hero p.sub{margin-top:6px;opacity:.9;font-size:15px}
-  .hero .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px;opacity:.95}
-  .hero .meta span::before{margin-right:6px}
-  .hero .meta .time::before{content:"🕐"}
-  .hero .meta .close::before{content:"🎄"}
-  .hero .meta .phone::before{content:"📞"}
-  .hero .meta .addr::before{content:"📍"}
-  .meta a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
-  .meta a:hover{text-decoration-color:#fff;opacity:.92}
+  /* ===== Barre supérieure façon B&M ===== */
+  .topbar{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .topbar .wrap{display:flex;align-items:center;gap:20px;padding:16px 20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .logo{width:62px;height:62px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--brand-dark) 0 18deg,var(--accent) 18deg 36deg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .logo-inner{width:36px;height:36px;border-radius:50%;background:var(--brand-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .brand-slogan{display:flex;flex-direction:column;line-height:1.12}
+  .brand-slogan .b1{font-size:20px;font-weight:900;color:var(--brand-dark);letter-spacing:.5px}
+  .brand-slogan .b2{font-size:20px;font-weight:900;color:var(--accent);letter-spacing:.5px}
+  .brand-name{font-size:12px;color:var(--sub);margin-top:3px}
+
+  .search-box{flex:1 1 300px;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:220px}
+  .search-box input{flex:1;border:none;outline:none;background:transparent;padding:12px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+  .search-box .go{border:none;background:var(--brand);color:#fff;padding:12px 16px;font-size:16px;cursor:pointer}
+
+  .top-actions{display:flex;gap:18px;flex:0 0 auto}
+  .top-actions a,.top-actions .user{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--brand-dark);text-decoration:none;font-size:11px;cursor:default}
+  .top-actions .ic{font-size:20px}
+
+  .topbar-info{background:var(--brand-dark);color:#fff;font-size:13px}
+  .topbar-info .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:9px 20px}
+  .topbar-info a{color:#fff}
+
+  /* ===== Fil d'Ariane ===== */
+  .breadcrumb{background:var(--paper);border-bottom:1px solid var(--line)}
+  .breadcrumb .wrap{padding:10px 20px;font-size:13px;color:var(--sub)}
+  .breadcrumb .crumb{color:var(--brand-dark);font-weight:700}
+
+  /* ===== Barre de catégories ===== */
+  .cats-bar{background:var(--brand-dark)}
+  .cats-bar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:12px 20px}
+  .cats-bar button{background:none;border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:6px 2px;opacity:.82}
+  .cats-bar button:hover{opacity:1}
+  .cats-bar button.active{opacity:1;border-bottom:2px solid var(--accent)}
 
   .intro{margin:24px 0 4px;color:var(--sub);font-size:14.5px;line-height:1.7;max-width:760px}
   .intro strong{color:var(--brand-dark)}
 
-  .toolbar{margin:26px 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .search-box{
-    flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);
-    border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);
-  }
-  .search-box input{border:none;outline:none;background:transparent;font-size:15px;width:100%;font-family:inherit;color:var(--ink);}
-  .search-box .icon{opacity:.5}
+  .toolbar{margin:22px 0 16px;display:flex;align-items:center;justify-content:space-between}
   .count{font-size:13px;color:var(--sub);white-space:nowrap}
-
-  .cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-  .cats button{
-    border:1px solid var(--line);background:var(--paper);color:var(--sub);
-    padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s;
-  }
-  .cats button:hover{border-color:var(--brand);color:var(--brand)}
-  .cats button.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:500}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
   .card{
@@ -80,7 +81,6 @@
     transition:transform .15s,box-shadow .15s;min-width:0;
   }
   .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,70,40,.16)}
-  /* Emplacement photo (remplacer l'emoji par <img src="..."> plus tard) */
   .thumb{
     aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
     background:#f3ecdd;border-radius:12px;font-size:38px;line-height:1;
@@ -96,19 +96,20 @@
     background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
   }
 
-  /* Promo de la semaine — carrousel */
-  .promo{margin:24px 0 4px}
-  .promo-head{margin-bottom:12px}
-  .promo-head h2{font-size:23px;font-weight:900;color:var(--brand-dark);letter-spacing:.5px}
+  /* ===== Promo de la semaine — carrousel à rayons ===== */
+  .promo{margin:20px 0 4px}
   .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
   .promo-track{display:flex;transition:transform .45s ease}
-  .promo-slide{flex:0 0 100%;min-height:172px;display:flex;align-items:center;gap:18px;padding:22px 26px;color:#fff}
-  .promo-slide .p-emoji{font-size:52px;line-height:1}
-  .promo-slide .p-name{font-weight:700;font-size:17px;line-height:1.35;max-width:55%}
-  .promo-slide .p-price{margin-left:auto;font-size:42px;font-weight:900;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.18)}
-  .promo-slide.p1{background:linear-gradient(135deg,#3f7d52,#2f5f3d)}
-  .promo-slide.p2{background:linear-gradient(135deg,#e8833a,#c9651f)}
-  .promo-slide.p3{background:linear-gradient(135deg,#8a7a5e,#5f5340)}
+  .promo-slide{flex:0 0 100%;min-height:190px;display:flex;align-items:center;justify-content:center;gap:24px;padding:24px 28px;color:#fff}
+  .promo-slide.p1{background:repeating-conic-gradient(from 0deg,#3f7d52 0 18deg,#2f5f3d 18deg 36deg)}
+  .promo-slide.p2{background:repeating-conic-gradient(from 0deg,#e8833a 0 18deg,#c9651f 18deg 36deg)}
+  .promo-slide.p3{background:repeating-conic-gradient(from 0deg,#5f5340 0 18deg,#8a7a5e 18deg 36deg)}
+  .promo-badge{width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto}
+  .promo-badge .pb-big{font-size:24px;font-weight:900;line-height:1.12;text-align:center;letter-spacing:1px}
+  .promo-badge .pb-sub{font-size:12px;font-weight:700;opacity:.9;margin-top:3px}
+  .promo-info{text-align:left}
+  .promo-info .p-name{font-weight:700;font-size:17px;max-width:240px;line-height:1.35}
+  .promo-info .p-price{font-size:42px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.2)}
   .promo-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.22);color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
   .promo-arrow:hover{background:rgba(0,0,0,.38)}
   .promo-arrow.prev{left:10px}
@@ -123,15 +124,18 @@
   body{overflow-x:hidden}
   .wrap{padding:0 16px}
   @media (max-width:560px){
-    header.hero{padding:30px 0 26px}
-    header.hero::after{font-size:80px;opacity:.08}
-    .hero h1{font-size:22px;word-break:break-all}
-    .hero p.sub{font-size:14px}
-    .hero .meta{gap:10px;font-size:13px}
-    .toolbar{margin:20px 0 14px;gap:10px}
-    .search-box{padding:11px 12px}
-    .cats{gap:8px}
-    .cats button{padding:8px 14px;font-size:13px}
+    .topbar .wrap{gap:12px}
+    .brand-slogan .b1,.brand-slogan .b2{font-size:16px}
+    .logo{width:48px;height:48px}
+    .logo-inner{width:28px;height:28px;font-size:14px}
+    .search-box{flex:1 1 100%}
+    .top-actions{gap:12px}
+    .cats-bar .wrap{gap:6px 14px}
+    .cats-bar button{font-size:12px}
+    .promo-slide{min-height:160px;gap:14px;padding:18px}
+    .promo-badge{width:92px;height:92px}
+    .promo-badge .pb-big{font-size:18px}
+    .promo-info .p-price{font-size:32px}
     .grid{grid-template-columns:repeat(2,1fr);gap:12px}
     .card{padding:12px}
     .thumb{font-size:30px}
@@ -140,12 +144,10 @@
   }
   @media (max-width:380px){
     .grid{grid-template-columns:1fr}
-    .hero h1{font-size:19px}
   }
   @media print{
     body{background:#fff}
-    header.hero{background:#3f7d52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .toolbar,.cats{display:none}
+    .topbar-info,.cats-bar,.toolbar{display:none}
     .grid{grid-template-columns:repeat(3,1fr)}
     .card{box-shadow:none;break-inside:avoid}
   }
@@ -153,22 +155,45 @@
 </head>
 <body>
 
-<header class="hero">
+<header class="topbar">
   <div class="wrap">
-    <h1>Zone Anticrise 77340</h1>
-    <p class="sub">Courses du quotidien · Prix justes · Tarifs du jour</p>
-    <div class="meta">
-      <span class="time">09:30 – 19:30 · Tous les jours</span>
-      <span class="close">Fermé uniquement le jour de Noël et le jour de l'An</span>
-      <a class="phone" href="tel:+33170330698">01 70 33 06 98</a>
-      <a class="addr" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener">Rue du Bois-Notre-Dame, 77340 Pontault-Combault</a>
+    <div class="brand">
+      <div class="logo"><div class="logo-inner">🛒</div></div>
+      <div class="brand-slogan">
+        <span class="b1">BONS PLANS</span>
+        <span class="b2">PRIX FOUS</span>
+        <span class="brand-name">Zone Anticrise 77340</span>
+      </div>
+    </div>
+    <label class="search-box">
+      <input id="search" type="text" placeholder="Rechercher un produit ou une référence…">
+      <button class="go" type="button" aria-label="Rechercher">🔍</button>
+    </label>
+    <div class="top-actions">
+      <a class="phone" href="tel:+33170330698"><span class="ic">📞</span>01 70 33 06 98</a>
+      <a class="addr" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener"><span class="ic">📍</span>Magasin</a>
+      <span class="user"><span class="ic">👤</span>Compte</span>
+    </div>
+  </div>
+  <div class="topbar-info">
+    <div class="wrap">
+      <span>🕐 09:30 – 19:30 · Tous les jours</span>
+      <span>🎄 Fermé uniquement Noël et Jour de l'An</span>
+      <span>📍 Rue du Bois-Notre-Dame, 77340 Pontault-Combault</span>
     </div>
   </div>
 </header>
 
+<nav class="breadcrumb">
+  <div class="wrap">🏠 Accueil / <span class="crumb" id="crumb">Tous les produits</span></div>
+</nav>
+
+<nav class="cats-bar">
+  <div class="wrap" id="cats"></div>
+</nav>
+
 <main class="wrap">
   <section class="promo" aria-label="Promotions de la semaine">
-    <div class="promo-head"><h2>Promo de la semaine</h2></div>
     <div class="promo-viewport" id="promoViewport">
       <div class="promo-track" id="promoTrack"></div>
       <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
@@ -182,14 +207,8 @@
     linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
   </p>
   <div class="toolbar">
-    <label class="search-box">
-      <span class="icon">🔍</span>
-      <input id="search" type="text" placeholder="Rechercher un produit ou une référence…">
-    </label>
     <span class="count" id="count"></span>
   </div>
-
-  <nav class="cats" id="cats"></nav>
 
   <section class="grid" id="grid"></section>
   <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
@@ -274,6 +293,7 @@ const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const emptyEl= document.getElementById("empty");
+const crumbEl= document.getElementById("crumb");
 
 const CATS_ORDER = CAT_MAP.map(c => c[0]);
 const categories = ["Tout", ...CATS_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
@@ -291,6 +311,7 @@ function render(){
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
+  crumbEl.textContent = activeCat === "Tout" ? "Tous les produits" : activeCat;
 
   grid.innerHTML = list.map(p => `
     <div class="card">
@@ -327,7 +348,7 @@ const promoTrack = document.getElementById("promoTrack");
 const promoDots = document.getElementById("promoDots");
 function renderPromo(){
   promoTrack.innerHTML = PROMOS.map((p,i) =>
-    `<div class="promo-slide p${i+1}"><div class="p-emoji">${p.emoji}</div><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div>`
+    `<div class="promo-slide p${i+1}"><div class="promo-badge"><span class="pb-big">BONS<br>PLANS</span><span class="pb-sub">${p.emoji}</span></div><div class="promo-info"><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div></div>`
   ).join("");
   promoDots.innerHTML = PROMOS.map((_,i) => `<button data-i="${i}" class="${i===0?"active":""}"></button>`).join("");
 }

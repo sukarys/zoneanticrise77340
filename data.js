@@ -1,1 +1,1 @@
-const PRODUCTS=[]
+const PRODUCTS=[];

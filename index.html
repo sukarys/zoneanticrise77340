@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zone Anticrise 77340 — Épicerie à Pontault-Combault (77340)</title>
-<meta name="description" content="Zone Anticrise 77340, épicerie à Pontault-Combault (77340). Fruits et légumes, riz, farine, huile, boissons et articles du quotidien à prix justes. Ouvert 09:30–19:30 tous les jours. Tél. 01 70 33 06 98, Rue du Bois-Notre-Dame, 77340 Pontault-Combault.">
-<meta name="keywords" content="Zone Anticrise, Zone Anticrise 77340, épicerie Pontault-Combault, épicerie 77340, supermarché Pontault-Combault, produits frais, prix des produits">
+<meta name="description" content="Zone Anticrise 77340, épicerie à Pontault-Combault (77340). Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie, textile et articles maison à prix justes. Ouvert 09:30–19:30 tous les jours. Tél. 01 70 33 06 98, Rue du Bois-Notre-Dame, 77340 Pontault-Combault.">
+<meta name="keywords" content="Zone Anticrise, Zone Anticrise 77340, épicerie Pontault-Combault, épicerie 77340, supermarché Pontault-Combault, produits ménagers, hygiène, parfum, cuisine, prix des produits">
 <meta name="robots" content="index, follow">
 <meta name="geo.region" content="FR-IDF">
 <meta name="geo.placename" content="Pontault-Combault">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Zone Anticrise 77340 — Épicerie à Pontault-Combault">
-<meta property="og:description" content="Épicerie à Pontault-Combault (77340) : fruits et légumes, riz, huile, boissons et articles du quotidien à prix justes.">
+<meta property="og:description" content="Épicerie à Pontault-Combault (77340) : cuisine, alimentation, ménage, hygiène, beauté, parfumerie et articles maison à prix justes.">
 <meta property="og:url" content="https://sukarys.github.io/zoneanticrise77340/">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
@@ -40,7 +40,6 @@
   }
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
-  /* ===== En-tête ===== */
   header.hero{
     background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
     color:#fff;padding:40px 0 34px;position:relative;overflow:hidden;
@@ -64,60 +63,48 @@
   .intro{margin:24px 0 4px;color:var(--sub);font-size:14.5px;line-height:1.7;max-width:760px}
   .intro strong{color:var(--brand-dark)}
 
-  /* ===== Barre d'outils ===== */
   .toolbar{margin:26px 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
   .search-box{
     flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);
     border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);
   }
-  .search-box input{
-    border:none;outline:none;background:transparent;font-size:15px;width:100%;
-    font-family:inherit;color:var(--ink);
-  }
+  .search-box input{border:none;outline:none;background:transparent;font-size:15px;width:100%;font-family:inherit;color:var(--ink);}
   .search-box .icon{opacity:.5}
   .count{font-size:13px;color:var(--sub);white-space:nowrap}
 
-  /* ===== Catégories ===== */
   .cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
   .cats button{
     border:1px solid var(--line);background:var(--paper);color:var(--sub);
-    padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;
-    transition:all .15s;
+    padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s;
   }
   .cats button:hover{border-color:var(--brand);color:var(--brand)}
   .cats button.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:500}
 
-  /* ===== Grille produits ===== */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
   .card{
     background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
     transition:transform .15s,box-shadow .15s;
   }
   .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,70,40,.16)}
-  .card .emoji{font-size:40px;line-height:1}
-  .card .name{font-weight:700;font-size:16px}
-  .card .spec{font-size:13px;color:var(--sub)}
-  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-  .tag{font-size:12px;color:var(--tag-ink);background:var(--tag);padding:2px 9px;border-radius:8px}
-  .tag.sale{color:#fff;background:var(--sale)}
-  .tag.hot{color:#fff;background:var(--accent)}
-  .card .price-row{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px}
-  .card .price{font-size:22px;font-weight:900;color:var(--brand-dark)}
+  .thumb{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    background:#f3ecdd;border-radius:12px;font-size:38px;line-height:1;
+  }
+  .card .name{font-weight:700;font-size:15px;line-height:1.4}
+  .card .ref{font-size:12px;color:var(--sub);font-family:ui-monospace,Consolas,monospace}
+  .card .price-row{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:6px}
+  .card .price{font-size:21px;font-weight:900;color:var(--brand-dark)}
   .card .price .cur{font-size:14px;font-weight:700}
-  .card .unit{font-size:13px;color:var(--sub)}
-  .card .old{font-size:13px;color:var(--sub);text-decoration:line-through;margin-left:4px}
 
   .empty{
     text-align:center;color:var(--sub);padding:60px 0;font-size:15px;
     background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
   }
 
-  /* ===== Pied de page ===== */
   footer{margin-top:40px;padding:24px 0 36px;text-align:center;color:var(--sub);font-size:13px}
   footer .note{margin-top:6px;opacity:.8}
 
-  /* ===== Responsive / impression ===== */
   body{overflow-x:hidden}
   .wrap{padding:0 16px}
   @media (max-width:560px){
@@ -131,11 +118,10 @@
     .cats{gap:8px}
     .cats button{padding:8px 14px;font-size:13px}
     .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-    .card{padding:14px}
-    .card .emoji{font-size:32px}
-    .card .name{font-size:15px}
-    .card .spec{font-size:12px}
-    .card .price{font-size:19px}
+    .card{padding:12px}
+    .thumb{font-size:30px}
+    .card .name{font-size:14px}
+    .card .price{font-size:18px}
   }
   @media (max-width:380px){
     .grid{grid-template-columns:1fr}
@@ -168,13 +154,13 @@
 <main class="wrap">
   <p class="intro">
     <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
-    Alimentation, snacks, jouets, produits pour animaux, matériel de cuisine, produits de ménage,
-    fournitures scolaires, literie, rideaux et tapis à prix justes. Retrouvez ci-dessous nos tarifs du jour.
+    Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
+    textile et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
   </p>
   <div class="toolbar">
     <label class="search-box">
       <span class="icon">🔍</span>
-      <input id="search" type="text" placeholder="Rechercher un produit…">
+      <input id="search" type="text" placeholder="Rechercher un produit ou une référence…">
     </label>
     <span class="count" id="count"></span>
   </div>
@@ -187,84 +173,32 @@
 
 <footer>
   <div class="wrap">
-    Prix indicatifs : le prix affiché en magasin fait foi ; les produits frais fluctuent selon le marché.
-    <div class="note">Page d'exemple — les produits et les tarifs peuvent être modifiés.</div>
+    Prix TTC indicatifs : le prix affiché en magasin fait foi.
+    <div class="note">Page d'exemple — les photos et les tarifs peuvent être modifiés.</div>
   </div>
 </footer>
 
 <script>
-/* ============ Données produits (à remplacer par la vraie liste) ============
-   cat : catégorie ; name : produit ; spec : conditionnement ; price : prix ;
-   old : ancien prix (optionnel) ; unit : unité ; emoji : icône ;
-   tags : hot = Populaire, sale = Promo (optionnel)                          */
 const CURRENCY = "€";
+const PRODUCTS = PLACEHOLDER_DATA;
 
-const PRODUCTS = [
-  // Jouets
-  {cat:"Jouets", name:"Peluche",            spec:"Assortie, 1 pièce",        price:7.90,  unit:"pièce", emoji:"🧸"},
-  {cat:"Jouets", name:"Jeu de société",     spec:"À partir de 6 ans",        price:9.90,  unit:"jeu",   emoji:"🧩"},
-
-  // Alimentation
-  {cat:"Alimentation", name:"Tomates",          spec:"~500g / barquette",  price:1.80,  unit:"barq.", emoji:"🍅"},
-  {cat:"Alimentation", name:"Pommes de terre",  spec:"1kg / sac",          price:1.20,  unit:"kg",    emoji:"🥔", tags:"hot"},
-  {cat:"Alimentation", name:"Bananes",          spec:"~8 pièces / régime",  price:1.90,  unit:"régime",emoji:"🍌", tags:"hot"},
-  {cat:"Alimentation", name:"Riz long grain",   spec:"5kg / sac",          price:12.90, unit:"sac",  emoji:"🍚"},
-  {cat:"Alimentation", name:"Huile d'arachide", spec:"1L / bouteille",     price:6.80,  unit:"bouteille", emoji:"🫒"},
-  {cat:"Alimentation", name:"Lait frais",       spec:"1L / brique",        price:1.40,  unit:"brique", emoji:"🥛"},
-
-  // Snacks
-  {cat:"Snacks", name:"Cacahuètes nature",  spec:"300g / sachet",      price:2.30,  unit:"sachet", emoji:"🥜"},
-  {cat:"Snacks", name:"Mélange de noix",   spec:"250g / pot",         price:5.90, old:7.50, unit:"pot", emoji:"🥜", tags:"sale"},
-  {cat:"Snacks", name:"Chips d'algues",    spec:"40g / paquet",       price:1.50,  unit:"paquet", emoji:"🍘"},
-  {cat:"Snacks", name:"Dattes",            spec:"500g / sachet",      price:4.20,  unit:"sachet", emoji:"🫐"},
-
-  // Produits pour animaux
-  {cat:"Produits pour animaux", name:"Croquettes pour chien", spec:"1kg / sac",  price:6.50, unit:"sac", emoji:"🦴"},
-  {cat:"Produits pour animaux", name:"Croquettes pour chat",  spec:"1kg / sac",  price:5.90, unit:"sac", emoji:"🐱"},
-
-  // Matériel de cuisine
-  {cat:"Matériel de cuisine", name:"Ustensiles de cuisine", spec:"Lot assorti",   price:4.50, unit:"lot",  emoji:"🍳"},
-  {cat:"Matériel de cuisine", name:"Vaisselle assortie",    spec:"1 pièce",       price:3.50, unit:"pièce", emoji:"🍽️"},
-
-  // Produits de ménage
-  {cat:"Produits de ménage", name:"Liquide vaisselle", spec:"500ml / bouteille", price:2.10, unit:"bouteille", emoji:"🧴"},
-  {cat:"Produits de ménage", name:"Lessive",           spec:"2L / bouteille",   price:7.50, unit:"bouteille", emoji:"🧺"},
-  {cat:"Produits de ménage", name:"Mouchoirs",         spec:"6 paquets / lot",  price:4.90, unit:"lot",   emoji:"🧻"},
-
-  // Fournitures scolaires
-  {cat:"Fournitures scolaires", name:"Cahier",    spec:"96 pages, 1 pièce",   price:1.20, unit:"pièce", emoji:"📓"},
-  {cat:"Fournitures scolaires", name:"Stylo bille", spec:"Lot de 4",          price:1.50, unit:"lot",   emoji:"🖊️"},
-
-  // Literie, rideaux & tapis
-  {cat:"Literie, rideaux & tapis", name:"Matelas",  spec:"1 place",            price:49.90,  unit:"pièce", emoji:"🛏️"},
-  {cat:"Literie, rideaux & tapis", name:"Rideaux",  spec:"Paire",              price:19.90,  unit:"paire", emoji:"🪟"},
-  {cat:"Literie, rideaux & tapis", name:"Tapis",     spec:"80 × 120 cm",        price:14.90,  unit:"pièce", emoji:"🧶"},
-];
-
-/* ============ Rendu ============ */
 const grid   = document.getElementById("grid");
 const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const emptyEl= document.getElementById("empty");
 
-const categories = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
+const CATS_ORDER = ["Matériel de cuisine", "Alimentation & snacks", "Produits de ménage", "Hygiène & beauté", "Parfumerie", "Textile & hiver", "Maison & loisirs"];
+const categories = ["Tout", ...CATS_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
 let activeCat = "Tout";
 
 function fmtPrice(n){ return n.toFixed(2); }
-
-function tagHtml(p){
-  if(!p.tags) return "";
-  const cls = p.tags === "sale" ? "sale" : "hot";
-  const txt = p.tags === "sale" ? "Promo" : "Populaire";
-  return `<span class="tag ${cls}">${txt}</span>`;
-}
 
 function render(){
   const kw = search.value.trim().toLowerCase();
   const list = PRODUCTS.filter(p => {
     const okCat = activeCat === "Tout" || p.cat === activeCat;
-    const okKw  = !kw || p.name.toLowerCase().includes(kw) || p.spec.toLowerCase().includes(kw);
+    const okKw  = !kw || p.name.toLowerCase().includes(kw) || p.ref.includes(kw);
     return okCat && okKw;
   });
 
@@ -273,14 +207,11 @@ function render(){
 
   grid.innerHTML = list.map(p => `
     <div class="card">
-      <div class="emoji">${p.emoji}</div>
+      <div class="thumb">${p.emoji}</div>
       <div class="name">${p.name}</div>
-      <div class="spec">${p.spec}</div>
-      <div class="tags">${tagHtml(p)}</div>
+      <div class="ref">Ref. ${p.ref}</div>
       <div class="price-row">
         <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(p.price)}</span>
-        <span class="unit">/ ${p.unit}</span>
-        ${p.old ? `<span class="old">${CURRENCY}${fmtPrice(p.old)}</span>` : ""}
       </div>
     </div>
   `).join("");

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zone Anticrise 77340 — Épicerie à Pontault-Combault (77340)</title>
-<meta name="description" content="Zone Anticrise 77340, épicerie à Pontault-Combault (77340). Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie, textile et articles maison à prix justes. Ouvert 09:30–19:30 tous les jours. Tél. 01 70 33 06 98, Rue du Bois-Notre-Dame, 77340 Pontault-Combault.">
-<meta name="keywords" content="Zone Anticrise, Zone Anticrise 77340, épicerie Pontault-Combault, épicerie 77340, supermarché Pontault-Combault, produits ménagers, hygiène, parfum, cuisine, prix des produits">
+<meta name="description" content="Zone Anticrise 77340, épicerie à Pontault-Combault (77340). Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie, textile, jouets et articles maison à prix justes. Ouvert 09:30–19:30 tous les jours. Tél. 01 70 33 06 98, Rue du Bois-Notre-Dame, 77340 Pontault-Combault.">
+<meta name="keywords" content="Zone Anticrise, Zone Anticrise 77340, épicerie Pontault-Combault, épicerie 77340, supermarché Pontault-Combault, produits ménagers, hygiène, parfum, cuisine, jouets, peluches, prix des produits">
 <meta name="robots" content="index, follow">
 <meta name="geo.region" content="FR-IDF">
 <meta name="geo.placename" content="Pontault-Combault">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Zone Anticrise 77340 — Épicerie à Pontault-Combault">
-<meta property="og:description" content="Épicerie à Pontault-Combault (77340) : cuisine, alimentation, ménage, hygiène, beauté, parfumerie et articles maison à prix justes.">
+<meta property="og:description" content="Épicerie à Pontault-Combault (77340) : cuisine, alimentation, ménage, hygiène, beauté, parfumerie, textile, jouets et articles maison à prix justes.">
 <meta property="og:url" content="https://sukarys.github.io/zoneanticrise77340/">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
@@ -155,7 +155,7 @@
   <p class="intro">
     <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
     Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
-    textile et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
+    textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
   </p>
   <div class="toolbar">
     <label class="search-box">
@@ -186,6 +186,10 @@
 <script src="cats/cat_5.js"></script>
 <script src="cats/cat_6.js"></script>
 <script src="cats/cat_7.js"></script>
+<script src="cats/cat_8a.js"></script>
+<script src="cats/cat_8b.js"></script>
+<script src="cats/cat_8c.js"></script>
+<script src="cats/cat_8d.js"></script>
 <script>
 const CURRENCY = "€";
 const CAT_MAP = [
@@ -195,7 +199,8 @@ const CAT_MAP = [
   ["Hygiène & beauté", [...CAT_4A, ...CAT_4B]],
   ["Parfumerie", CAT_5],
   ["Textile & hiver", CAT_6],
-  ["Maison & loisirs", CAT_7]
+  ["Maison & loisirs", CAT_7],
+  ["Jouets & peluches", [...CAT_8A, ...CAT_8B, ...CAT_8C, ...CAT_8D]]
 ];
 const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
   arr.map(p => ({ cat, emoji: p.emoji, name: p.name, ref: p.ref, price: p.price }))

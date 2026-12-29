@@ -61,12 +61,29 @@
   .breadcrumb .wrap{padding:10px 20px;font-size:13px;color:var(--sub)}
   .breadcrumb .crumb{color:var(--brand-dark);font-weight:700}
 
-  /* ===== Barre de catégories ===== */
-  .cats-bar{background:var(--brand-dark)}
-  .cats-bar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:12px 20px}
-  .cats-bar button{background:none;border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:6px 2px;opacity:.82}
-  .cats-bar button:hover{opacity:1}
-  .cats-bar button.active{opacity:1;border-bottom:2px solid var(--accent)}
+  /* ===== Barre de catégories (arbre 2 niveaux) ===== */
+  .cats-bar{background:var(--brand-dark);position:relative;z-index:30}
+  .cats-bar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:0 16px}
+  .cat-group{position:relative}
+  .cat-group > .group-btn{
+    background:none;border:none;color:#fff;font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:14px 10px;opacity:.82;white-space:nowrap;
+  }
+  .cat-group:hover > .group-btn,.cat-group.open > .group-btn{opacity:1}
+  .cat-group.active > .group-btn{opacity:1;border-bottom:2px solid var(--accent)}
+  .cat-menu{
+    position:absolute;top:100%;left:0;min-width:230px;background:var(--paper);border:1px solid var(--line);
+    border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:8px 0;display:none;z-index:40;
+  }
+  .cat-group:hover .cat-menu,.cat-group.open .cat-menu{display:block}
+  .cat-menu .menu-head{padding:8px 16px 4px;font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
+  .cat-menu button{
+    display:flex;width:100%;align-items:center;gap:8px;background:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:14px;color:var(--ink);padding:10px 16px;text-align:left;
+  }
+  .cat-menu button:hover{background:var(--bg);color:var(--brand-dark)}
+  .cat-menu button.active{color:var(--brand-dark);font-weight:700}
+  .cat-menu .menu-all{border-top:1px solid var(--line);margin-top:6px}
 
   .intro{margin:24px 0 4px;color:var(--sub);font-size:14.5px;line-height:1.7;max-width:760px}
   .intro strong{color:var(--brand-dark)}
@@ -344,23 +361,38 @@ const listViewEl= document.getElementById("listView");
 const detailViewEl= document.getElementById("detailView");
 const mainCrumbEl= document.getElementById("mainCrumb");
 
-const CATS_ORDER = CAT_MAP.map(c => c[0]);
-const categories = ["Tout", ...CATS_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
-let activeCat = "Tout";
+const CAT_EMOJI = {};
+PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
+
+const TREE = [
+  {id:"all", label:"Tous", short:"Tous", icon:"🏠", children:[]},
+  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", children:["Matériel de cuisine"]},
+  {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
+  {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", children:["Alimentation & snacks"]},
+  {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", children:["Hygiène & beauté","Parfumerie"]},
+  {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", children:["Jouets & peluches"]},
+  {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", children:["Produits de ménage"]}
+];
+let activeGroup = "all";
+let activeCat = null;
+
+function groupById(id){ return TREE.find(g => g.id === id); }
 
 function fmtPrice(n){ return n.toFixed(2); }
 
 function render(){
   const kw = search.value.trim().toLowerCase();
+  const grp = groupById(activeGroup);
   const list = PRODUCTS.map((p,i) => ({p, i})).filter(o => {
-    const okCat = activeCat === "Tout" || o.p.cat === activeCat;
+    const okGrp = activeGroup === "all" || grp.children.includes(o.p.cat);
+    const okCat = !activeCat || o.p.cat === activeCat;
     const okKw  = !kw || o.p.name.toLowerCase().includes(kw) || o.p.ref.includes(kw);
-    return okCat && okKw;
+    return okGrp && okCat && okKw;
   });
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
-  crumbEl.textContent = activeCat === "Tout" ? "Tous les produits" : activeCat;
+  crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
 
   grid.innerHTML = list.map(o => `
     <div class="card" data-idx="${o.i}">
@@ -375,13 +407,37 @@ function render(){
 }
 
 function renderCats(){
-  catsEl.innerHTML = categories.map(c =>
-    `<button data-cat="${c}" class="${c === activeCat ? "active" : ""}">${c}</button>`
-  ).join("");
-  catsEl.querySelectorAll("button").forEach(btn => {
+  catsEl.innerHTML = TREE.map(g => {
+    const isActive = activeGroup === g.id;
+    const menu = g.children.length ? `
+      <div class="cat-menu">
+        <div class="menu-head">${g.icon} ${g.label}</div>
+        <button class="menu-all ${!activeCat && isActive ? "active" : ""}" data-group="${g.id}" data-cat="">Tous</button>
+        ${g.children.map(c => `<button data-group="${g.id}" data-cat="${c}" class="${activeCat===c?"active":""}"><span>${CAT_EMOJI[c]||"•"}</span>${c}</button>`).join("")}
+      </div>` : "";
+    return `<div class="cat-group ${isActive?"active":""}" data-group="${g.id}">
+      <button class="group-btn" data-group="${g.id}">${g.icon} ${g.short||g.label}</button>
+      ${menu}
+    </div>`;
+  }).join("");
+
+  catsEl.querySelectorAll(".group-btn").forEach(btn => {
     btn.addEventListener("click", () => {
+      const gid = btn.dataset.group;
       closeDetail();
-      activeCat = btn.dataset.cat;
+      activeGroup = gid;
+      activeCat = null;
+      btn.closest(".cat-group").classList.toggle("open");
+      renderCats();
+      render();
+    });
+  });
+  catsEl.querySelectorAll(".cat-menu button").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      closeDetail();
+      activeGroup = btn.dataset.group;
+      activeCat = btn.dataset.cat || null;
       renderCats();
       render();
     });

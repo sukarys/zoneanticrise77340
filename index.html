@@ -96,6 +96,46 @@
     background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
   }
 
+  /* ===== Fiche produit ===== */
+  .detail{padding:20px 0 8px}
+  .detail-back{margin-bottom:16px}
+  .detail-back button{
+    background:var(--paper);border:1px solid var(--line);color:var(--brand-dark);
+    font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:12px;cursor:pointer;
+  }
+  .detail-back button:hover{background:var(--bg)}
+  .detail-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--paper);
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+  }
+  .detail-gallery{display:flex;gap:14px}
+  .detail-main{
+    flex:1;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    background:#f3ecdd;border-radius:12px;font-size:72px;
+  }
+  .detail-info h1{font-size:25px;line-height:1.3;margin-bottom:14px}
+  .detail-price{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+  .detail-price .p{font-size:32px;font-weight:900;color:var(--brand-dark)}
+  .detail-price .ttc{font-size:13px;color:var(--sub);letter-spacing:.5px}
+  .detail-block{margin-bottom:18px}
+  .detail-block .lbl{font-weight:700;margin-bottom:10px}
+  .detail-cta{
+    display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;
+    padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;
+  }
+  .detail-cta:hover{background:var(--brand-dark)}
+  .detail-meta{display:flex;flex-direction:column;gap:8px;margin-top:18px;color:var(--sub)}
+  .detail-meta b{color:var(--ink)}
+  .spec-table{margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .spec-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .spec-row:last-child{border-bottom:none}
+  .spec-row div{padding:12px 14px;overflow-wrap:break-word}
+  .spec-row div:first-child{background:#f3ecdd;font-weight:700}
+  .related{margin-top:32px}
+  .related h2{font-size:20px;color:var(--brand-dark);margin-bottom:16px}
+  .related-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .related .card{cursor:pointer}
+
   /* ===== Promo de la semaine — carrousel à rayons ===== */
   .promo{margin:20px 0 4px}
   .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -141,6 +181,9 @@
     .thumb{font-size:30px}
     .card .name{font-size:14px}
     .card .price{font-size:18px}
+    .detail-grid{grid-template-columns:1fr;gap:18px}
+    .detail-main{font-size:52px}
+    .detail-info h1{font-size:20px}
   }
   @media (max-width:380px){
     .grid{grid-template-columns:1fr}
@@ -184,7 +227,7 @@
   </div>
 </header>
 
-<nav class="breadcrumb">
+<nav class="breadcrumb" id="mainCrumb">
   <div class="wrap">🏠 Accueil / <span class="crumb" id="crumb">Tous les produits</span></div>
 </nav>
 
@@ -193,25 +236,28 @@
 </nav>
 
 <main class="wrap">
-  <section class="promo" aria-label="Promotions de la semaine">
-    <div class="promo-viewport" id="promoViewport">
-      <div class="promo-track" id="promoTrack"></div>
-      <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
-      <button class="promo-arrow next" id="promoNext" aria-label="Suivant">›</button>
-      <div class="promo-dots" id="promoDots"></div>
+  <div id="listView">
+    <section class="promo" aria-label="Promotions de la semaine">
+      <div class="promo-viewport" id="promoViewport">
+        <div class="promo-track" id="promoTrack"></div>
+        <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
+        <button class="promo-arrow next" id="promoNext" aria-label="Suivant">›</button>
+        <div class="promo-dots" id="promoDots"></div>
+      </div>
+    </section>
+    <p class="intro">
+      <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
+      Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
+      linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
+    </p>
+    <div class="toolbar">
+      <span class="count" id="count"></span>
     </div>
-  </section>
-  <p class="intro">
-    <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
-    Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
-    linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
-  </p>
-  <div class="toolbar">
-    <span class="count" id="count"></span>
-  </div>
 
-  <section class="grid" id="grid"></section>
-  <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+    <section class="grid" id="grid"></section>
+    <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+  </div>
+  <div id="detailView" style="display:none"></div>
 </main>
 
 <footer>
@@ -294,6 +340,9 @@ const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const emptyEl= document.getElementById("empty");
 const crumbEl= document.getElementById("crumb");
+const listViewEl= document.getElementById("listView");
+const detailViewEl= document.getElementById("detailView");
+const mainCrumbEl= document.getElementById("mainCrumb");
 
 const CATS_ORDER = CAT_MAP.map(c => c[0]);
 const categories = ["Tout", ...CATS_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
@@ -303,9 +352,9 @@ function fmtPrice(n){ return n.toFixed(2); }
 
 function render(){
   const kw = search.value.trim().toLowerCase();
-  const list = PRODUCTS.filter(p => {
-    const okCat = activeCat === "Tout" || p.cat === activeCat;
-    const okKw  = !kw || p.name.toLowerCase().includes(kw) || p.ref.includes(kw);
+  const list = PRODUCTS.map((p,i) => ({p, i})).filter(o => {
+    const okCat = activeCat === "Tout" || o.p.cat === activeCat;
+    const okKw  = !kw || o.p.name.toLowerCase().includes(kw) || o.p.ref.includes(kw);
     return okCat && okKw;
   });
 
@@ -313,13 +362,13 @@ function render(){
   emptyEl.style.display = list.length ? "none" : "block";
   crumbEl.textContent = activeCat === "Tout" ? "Tous les produits" : activeCat;
 
-  grid.innerHTML = list.map(p => `
-    <div class="card">
-      <div class="thumb">${p.emoji}</div>
-      <div class="name">${p.name}</div>
-      <div class="ref">Ref. ${p.ref}</div>
+  grid.innerHTML = list.map(o => `
+    <div class="card" data-idx="${o.i}">
+      <div class="thumb">${o.p.emoji}</div>
+      <div class="name">${o.p.name}</div>
+      <div class="ref">Ref. ${o.p.ref}</div>
       <div class="price-row">
-        <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(p.price)}</span>
+        <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.p.price)}</span>
       </div>
     </div>
   `).join("");
@@ -331,10 +380,76 @@ function renderCats(){
   ).join("");
   catsEl.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => {
+      closeDetail();
       activeCat = btn.dataset.cat;
       renderCats();
       render();
     });
+  });
+}
+
+function closeDetail(){
+  detailViewEl.style.display = "none";
+  listViewEl.style.display = "block";
+  detailViewEl.innerHTML = "";
+  mainCrumbEl.style.display = "block";
+}
+
+function openDetail(i){
+  const p = PRODUCTS[i];
+  const related = PRODUCTS.map((x, idx) => ({x, idx}))
+    .filter(o => o.x.cat === p.cat && o.idx !== i).slice(0, 12);
+
+  detailViewEl.innerHTML = `
+    <div class="breadcrumb">
+      <div class="wrap">🏠 Accueil / ${p.cat} / <span class="crumb">${p.name}</span></div>
+    </div>
+    <div class="detail">
+      <div class="detail-back"><button id="detailBack" type="button">← Retour</button></div>
+      <div class="detail-grid">
+        <div class="detail-gallery"><div class="detail-main">${p.emoji}</div></div>
+        <div class="detail-info">
+          <h1>${p.name}</h1>
+          <div class="detail-price">
+            <span class="p">${CURRENCY}${fmtPrice(p.price)}</span>
+            <span class="ttc">TAXE INCLUSE</span>
+          </div>
+          <div class="detail-block">
+            <div class="lbl">Disponibilité</div>
+            <a class="detail-cta" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener">Choisir un magasin</a>
+          </div>
+          <div class="detail-meta">
+            <span><b>Référence :</b> ${p.ref}</span>
+            <span><b>Catégorie :</b> ${p.cat}</span>
+          </div>
+        </div>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><div>Catégorie</div><div>${p.cat}</div></div>
+        <div class="spec-row"><div>Référence</div><div>${p.ref}</div></div>
+      </div>
+      <div class="related">
+        <h2>${related.length} autre${related.length > 1 ? "s" : ""} produit${related.length > 1 ? "s" : ""} de la même catégorie :</h2>
+        <div class="related-track">
+          ${related.map(o => `
+            <div class="card" data-idx="${o.idx}">
+              <div class="thumb">${o.x.emoji}</div>
+              <div class="name">${o.x.name}</div>
+              <div class="ref">Ref. ${o.x.ref}</div>
+              <div class="price-row"><span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.x.price)}</span></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  listViewEl.style.display = "none";
+  detailViewEl.style.display = "block";
+  mainCrumbEl.style.display = "none";
+  window.scrollTo(0, 0);
+
+  document.getElementById("detailBack").onclick = closeDetail;
+  detailViewEl.querySelectorAll(".card").forEach(c => {
+    c.onclick = () => openDetail(+c.dataset.idx);
   });
 }
 
@@ -363,7 +478,11 @@ document.getElementById("promoNext").onclick = () => showPromo(pIdx+1);
 promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo(+b.dataset.i); };
 setInterval(() => showPromo(pIdx+1), 4500);
 
-search.addEventListener("input", render);
+search.addEventListener("input", () => { closeDetail(); render(); });
+grid.addEventListener("click", e => {
+  const c = e.target.closest(".card");
+  if (c) openDetail(+c.dataset.idx);
+});
 renderCats();
 render();
 </script>

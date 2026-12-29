@@ -96,6 +96,27 @@
     background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
   }
 
+  /* Promo de la semaine — carrousel */
+  .promo{margin:24px 0 4px}
+  .promo-head{margin-bottom:12px}
+  .promo-head h2{font-size:23px;font-weight:900;color:var(--brand-dark);letter-spacing:.5px}
+  .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .promo-track{display:flex;transition:transform .45s ease}
+  .promo-slide{flex:0 0 100%;min-height:172px;display:flex;align-items:center;gap:18px;padding:22px 26px;color:#fff}
+  .promo-slide .p-emoji{font-size:52px;line-height:1}
+  .promo-slide .p-name{font-weight:700;font-size:17px;line-height:1.35;max-width:55%}
+  .promo-slide .p-price{margin-left:auto;font-size:42px;font-weight:900;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .promo-slide.p1{background:linear-gradient(135deg,#3f7d52,#2f5f3d)}
+  .promo-slide.p2{background:linear-gradient(135deg,#e8833a,#c9651f)}
+  .promo-slide.p3{background:linear-gradient(135deg,#8a7a5e,#5f5340)}
+  .promo-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.22);color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+  .promo-arrow:hover{background:rgba(0,0,0,.38)}
+  .promo-arrow.prev{left:10px}
+  .promo-arrow.next{right:10px}
+  .promo-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+  .promo-dots button{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.55);cursor:pointer}
+  .promo-dots button.active{background:#fff;width:18px;border-radius:4px}
+
   footer{margin-top:40px;padding:24px 0 36px;text-align:center;color:var(--sub);font-size:13px}
   footer .note{margin-top:6px;opacity:.8}
 
@@ -146,6 +167,15 @@
 </header>
 
 <main class="wrap">
+  <section class="promo" aria-label="Promotions de la semaine">
+    <div class="promo-head"><h2>Promo de la semaine</h2></div>
+    <div class="promo-viewport" id="promoViewport">
+      <div class="promo-track" id="promoTrack"></div>
+      <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
+      <button class="promo-arrow next" id="promoNext" aria-label="Suivant">›</button>
+      <div class="promo-dots" id="promoDots"></div>
+    </div>
+  </section>
   <p class="intro">
     <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
     Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
@@ -286,6 +316,31 @@ function renderCats(){
     });
   });
 }
+
+const PROMOS = [
+  {emoji:"🧸", name:"Jouet en peluche — promo semaine", price:4.99},
+  {emoji:"🍿", name:"Snacks & bonbons — promo semaine", price:2.99},
+  {emoji:"🎁", name:"Article maison — promo semaine", price:1.99}
+];
+let pIdx = 0;
+const promoTrack = document.getElementById("promoTrack");
+const promoDots = document.getElementById("promoDots");
+function renderPromo(){
+  promoTrack.innerHTML = PROMOS.map((p,i) =>
+    `<div class="promo-slide p${i+1}"><div class="p-emoji">${p.emoji}</div><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div>`
+  ).join("");
+  promoDots.innerHTML = PROMOS.map((_,i) => `<button data-i="${i}" class="${i===0?"active":""}"></button>`).join("");
+}
+function showPromo(i){
+  pIdx = (i + PROMOS.length) % PROMOS.length;
+  promoTrack.style.transform = `translateX(-${pIdx*100}%)`;
+  promoDots.querySelectorAll("button").forEach((d,k) => d.classList.toggle("active", k===pIdx));
+}
+renderPromo();
+document.getElementById("promoPrev").onclick = () => showPromo(pIdx-1);
+document.getElementById("promoNext").onclick = () => showPromo(pIdx+1);
+promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo(+b.dataset.i); };
+setInterval(() => showPromo(pIdx+1), 4500);
 
 search.addEventListener("input", render);
 renderCats();

@@ -58,6 +58,8 @@
   .hero .meta .close::before{content:"🎄"}
   .hero .meta .phone::before{content:"📞"}
   .hero .meta .addr::before{content:"📍"}
+  .meta a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+  .meta a:hover{text-decoration-color:#fff;opacity:.92}
 
   .intro{margin:24px 0 4px;color:var(--sub);font-size:14.5px;line-height:1.7;max-width:760px}
   .intro strong{color:var(--brand-dark)}
@@ -157,8 +159,8 @@
     <div class="meta">
       <span class="time">09:30 – 19:30 · Tous les jours</span>
       <span class="close">Fermé uniquement le jour de Noël et le jour de l'An</span>
-      <span class="phone">01 70 33 06 98</span>
-      <span class="addr">Rue du Bois-Notre-Dame, 77340 Pontault-Combault</span>
+      <a class="phone" href="tel:+33170330698">01 70 33 06 98</a>
+      <a class="addr" href="https://www.google.com/maps/search/?api=1&query=Zone+Anticrise+77340+Rue+du+Bois-Notre-Dame,+77340+Pontault-Combault" target="_blank" rel="noopener">Rue du Bois-Notre-Dame, 77340 Pontault-Combault</a>
     </div>
   </div>
 </header>

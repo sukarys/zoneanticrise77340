@@ -1,1 +1,1 @@
-const PRODUCTS=[$DATA]
+const PRODUCTS=[]

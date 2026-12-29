@@ -153,6 +153,45 @@
   .related-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
   .related .card{cursor:pointer}
 
+  /* ===== Hero 3 colonnes (bandeau + mini cartes) ===== */
+  .hero-grid{display:grid;grid-template-columns:210px 1fr 210px;gap:14px;margin:20px 0 4px}
+  .hero-side{display:flex;flex-direction:column;gap:14px}
+  .hero-main{min-width:0}
+  .hero-mini{position:relative;flex:1;min-height:150px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;padding:16px;overflow:hidden}
+  .hero-mini .hm-emoji{font-size:38px}
+  .hero-mini .hm-title{font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+  .hero-mini .hm-badge{position:absolute;top:12px;left:12px;width:60px;height:60px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .hero-mini.h1{background:repeating-conic-gradient(from 0deg,#3f7d52 0 18deg,#2f5f3d 18deg 36deg)}
+  .hero-mini.h2{background:linear-gradient(135deg,#e8833a,#c9651f)}
+  .hero-mini.h3{background:linear-gradient(135deg,#5f5340,#8a7a5e)}
+  .hero-mini.h4{background:linear-gradient(135deg,#3f7d52,#2f5f3d)}
+
+  /* ===== Catégories vedettes ===== */
+  .section-title{font-size:20px;color:var(--brand-dark);margin:30px 0 14px;font-weight:900}
+  .vedette-track{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  .vedette{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:transform .15s}
+  .vedette:hover{transform:translateY(-3px)}
+  .vedette .v-ico{width:56px;height:56px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:28px}
+  .vedette .v-name{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.3}
+
+  /* ===== Bannière thématique ===== */
+  .theme-banner{margin-top:30px;background:#f1e9d8;border-radius:var(--radius);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.4fr;overflow:hidden;min-height:230px}
+  .theme-left{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .theme-eyebrow{display:inline-flex;width:fit-content;background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:900;color:var(--brand-dark);font-size:18px}
+  .theme-sub{color:var(--sub);font-size:14px}
+  .theme-right{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dfe8d8,#c3d6b8);min-height:230px}
+  .theme-right .tr-emoji{font-size:84px}
+  .theme-right .tr-badge{position:absolute;top:20px;right:24px;width:74px;height:74px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .theme-right .tr-size{position:absolute;bottom:20px;left:24px;background:var(--brand-dark);color:#fff;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700}
+
+  /* ===== Promos horizontales ===== */
+  .promos-track{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px}
+  .promo-card{flex:0 0 180px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px}
+  .promo-card:hover{transform:translateY(-3px)}
+  .promo-card .pc-thumb{aspect-ratio:1/1;border-radius:12px;background:#f3ecdd;display:flex;align-items:center;justify-content:center;font-size:36px}
+  .promo-card .pc-name{font-weight:700;font-size:13px;line-height:1.35;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .promo-card .pc-price{font-size:18px;font-weight:900;color:var(--brand-dark)}
+
   /* ===== Promo de la semaine — carrousel à rayons ===== */
   .promo{margin:20px 0 4px}
   .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -189,6 +228,12 @@
     .top-actions{gap:12px}
     .cats-bar .wrap{gap:6px 14px}
     .cats-bar button{font-size:12px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-side{flex-direction:row}
+    .hero-mini{min-height:130px}
+    .vedette-track{grid-template-columns:repeat(3,1fr)}
+    .theme-banner{grid-template-columns:1fr}
+    .theme-right{min-height:180px}
     .promo-slide{min-height:160px;gap:14px;padding:18px}
     .promo-badge{width:92px;height:92px}
     .promo-badge .pb-big{font-size:18px}
@@ -201,6 +246,11 @@
     .detail-grid{grid-template-columns:1fr;gap:18px}
     .detail-main{font-size:52px}
     .detail-info h1{font-size:20px}
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .vedette-track{grid-template-columns:repeat(4,1fr)}
+    .theme-banner{grid-template-columns:1fr}
   }
   @media (max-width:380px){
     .grid{grid-template-columns:1fr}
@@ -254,14 +304,55 @@
 
 <main class="wrap">
   <div id="listView">
-    <section class="promo" aria-label="Promotions de la semaine">
-      <div class="promo-viewport" id="promoViewport">
-        <div class="promo-track" id="promoTrack"></div>
-        <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
-        <button class="promo-arrow next" id="promoNext" aria-label="Suivant">›</button>
-        <div class="promo-dots" id="promoDots"></div>
+    <div class="hero-grid">
+      <div class="hero-side hero-left">
+        <div class="hero-mini h1">
+          <div class="hm-badge">€1.99</div>
+          <div class="hm-emoji">🎁</div>
+          <div class="hm-title">Bons plans maison</div>
+        </div>
+        <div class="hero-mini h2">
+          <div class="hm-badge">€3.49</div>
+          <div class="hm-emoji">🍿</div>
+          <div class="hm-title">Snacks & boissons</div>
+        </div>
       </div>
+      <div class="hero-main">
+        <section class="promo" aria-label="Promotions de la semaine">
+          <div class="promo-viewport" id="promoViewport">
+            <div class="promo-track" id="promoTrack"></div>
+            <button class="promo-arrow prev" id="promoPrev" aria-label="Précédent">‹</button>
+            <button class="promo-arrow next" id="promoNext" aria-label="Suivant">›</button>
+            <div class="promo-dots" id="promoDots"></div>
+          </div>
+        </section>
+      </div>
+      <div class="hero-side hero-right">
+        <div class="hero-mini h3">
+          <div class="hm-badge">€2.99</div>
+          <div class="hm-emoji">🧴</div>
+          <div class="hm-title">Hygiène & beauté</div>
+        </div>
+        <div class="hero-mini h4">
+          <div class="hm-badge">€4.99</div>
+          <div class="hm-emoji">🧸</div>
+          <div class="hm-title">Jouets & peluches</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="vedettes" aria-label="Catégories vedettes">
+      <h2 class="section-title">Catégories vedettes</h2>
+      <div class="vedette-track" id="vedetteTrack"></div>
     </section>
+
+    <section class="theme-banner" id="themeBanner"></section>
+
+    <section class="promos" aria-label="Sélection du magasin">
+      <h2 class="section-title">Les promos</h2>
+      <div class="promos-track" id="promosTrack"></div>
+    </section>
+
     <p class="intro">
       <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
       Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
@@ -360,6 +451,9 @@ const crumbEl= document.getElementById("crumb");
 const listViewEl= document.getElementById("listView");
 const detailViewEl= document.getElementById("detailView");
 const mainCrumbEl= document.getElementById("mainCrumb");
+const vedetteTrack= document.getElementById("vedetteTrack");
+const themeBanner= document.getElementById("themeBanner");
+const promosTrack= document.getElementById("promosTrack");
 
 const CAT_EMOJI = {};
 PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
@@ -377,6 +471,62 @@ let activeGroup = "all";
 let activeCat = null;
 
 function groupById(id){ return TREE.find(g => g.id === id); }
+
+function selectGroup(gid){
+  closeDetail();
+  activeGroup = gid;
+  activeCat = null;
+  renderCats();
+  render();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderVedettes(){
+  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
+    return `<div class="vedette" data-group="${g.id}">
+      <div class="v-ico">${g.icon}</div>
+      <div class="v-name">${g.short||g.label}</div>
+    </div>`;
+  }).join("");
+  vedetteTrack.querySelectorAll(".vedette").forEach(v => {
+    v.addEventListener("click", () => selectGroup(v.dataset.group));
+  });
+}
+
+function renderTheme(){
+  const g = groupById("cuisine");
+  const items = PRODUCTS.filter(p => g.children.includes(p.cat));
+  const min = Math.min(...items.map(p => p.price));
+  themeBanner.innerHTML = `
+    <div class="theme-left">
+      <span class="theme-eyebrow">${g.icon} ${g.label}</span>
+      <span class="theme-sub">Ustensiles, verrerie et accessoires de cuisine — ${items.length} articles à prix justes</span>
+    </div>
+    <div class="theme-right">
+      <div class="tr-emoji">${g.icon}</div>
+      <div class="tr-badge">Dès €${fmtPrice(min)}</div>
+      <div class="tr-size">${items.length} articles</div>
+    </div>`;
+}
+
+function renderPromos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  promosTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  promosTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}
 
 function fmtPrice(n){ return n.toFixed(2); }
 
@@ -539,6 +689,9 @@ grid.addEventListener("click", e => {
   const c = e.target.closest(".card");
   if (c) openDetail(+c.dataset.idx);
 });
+renderVedettes();
+renderTheme();
+renderPromos();
 renderCats();
 render();
 </script>

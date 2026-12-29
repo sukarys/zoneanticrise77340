@@ -167,9 +167,9 @@
 
 <main class="wrap">
   <p class="intro">
-    <strong>Zone Anticrise 77340</strong> est votre épicerie à Pontault-Combault, en Seine-et-Marne (77340).
-    Nous vous proposons des fruits et légumes, du riz, de la farine, de l'huile, des boissons
-    et des articles du quotidien à prix justes. Retrouvez ci-dessous nos tarifs du jour.
+    <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
+    Alimentation, snacks, jouets, produits pour animaux, matériel de cuisine, produits de ménage,
+    fournitures scolaires, literie, rideaux et tapis à prix justes. Retrouvez ci-dessous nos tarifs du jour.
   </p>
   <div class="toolbar">
     <label class="search-box">
@@ -200,37 +200,45 @@
 const CURRENCY = "€";
 
 const PRODUCTS = [
-  // Fruits & légumes
-  {cat:"Fruits & légumes", name:"Tomates",        spec:"~500g / barquette",  price:1.80, unit:"barq.", emoji:"🍅"},
-  {cat:"Fruits & légumes", name:"Pommes de terre",spec:"1kg / sac",          price:1.20, unit:"kg",    emoji:"🥔", tags:"hot"},
-  {cat:"Fruits & légumes", name:"Oignons",        spec:"1kg / sac",          price:1.10, unit:"kg",    emoji:"🧅"},
-  {cat:"Fruits & légumes", name:"Bananes",       spec:"~8 pièces / régime",  price:1.90, unit:"régime",emoji:"🍌", tags:"hot"},
-  {cat:"Fruits & légumes", name:"Pommes",        spec:"1kg / boîte",        price:2.60, unit:"kg",    emoji:"🍎"},
-  {cat:"Fruits & légumes", name:"Laitue",        spec:"1 pièce",            price:1.00, unit:"pièce", emoji:"🥬"},
+  // Jouets
+  {cat:"Jouets", name:"Peluche",            spec:"Assortie, 1 pièce",        price:7.90,  unit:"pièce", emoji:"🧸"},
+  {cat:"Jouets", name:"Jeu de société",     spec:"À partir de 6 ans",        price:9.90,  unit:"jeu",   emoji:"🧩"},
 
-  // Riz, farine & huile
-  {cat:"Riz, farine & huile", name:"Riz long grain", spec:"5kg / sac",      price:12.90, unit:"sac",  emoji:"🍚", tags:"hot"},
-  {cat:"Riz, farine & huile", name:"Farine T55",     spec:"1kg / sac",      price:1.60, unit:"sac",  emoji:"🌾"},
-  {cat:"Riz, farine & huile", name:"Huile d'arachide",spec:"1L / bouteille",price:6.80, unit:"bouteille", emoji:"🫒"},
-  {cat:"Riz, farine & huile", name:"Nouilles chinoises", spec:"900g / paquet", price:1.90, unit:"paquet", emoji:"🍜"},
+  // Alimentation
+  {cat:"Alimentation", name:"Tomates",          spec:"~500g / barquette",  price:1.80,  unit:"barq.", emoji:"🍅"},
+  {cat:"Alimentation", name:"Pommes de terre",  spec:"1kg / sac",          price:1.20,  unit:"kg",    emoji:"🥔", tags:"hot"},
+  {cat:"Alimentation", name:"Bananes",          spec:"~8 pièces / régime",  price:1.90,  unit:"régime",emoji:"🍌", tags:"hot"},
+  {cat:"Alimentation", name:"Riz long grain",   spec:"5kg / sac",          price:12.90, unit:"sac",  emoji:"🍚"},
+  {cat:"Alimentation", name:"Huile d'arachide", spec:"1L / bouteille",     price:6.80,  unit:"bouteille", emoji:"🫒"},
+  {cat:"Alimentation", name:"Lait frais",       spec:"1L / brique",        price:1.40,  unit:"brique", emoji:"🥛"},
 
-  // Snacks & sec
-  {cat:"Snacks & sec", name:"Cacahuètes nature", spec:"300g / sachet",      price:2.30, unit:"sachet", emoji:"🥜"},
-  {cat:"Snacks & sec", name:"Mélange de noix",   spec:"250g / pot",         price:5.90, old:7.50, unit:"pot", emoji:"🥜", tags:"sale"},
-  {cat:"Snacks & sec", name:"Chips d'algues",    spec:"40g / paquet",       price:1.50, unit:"paquet", emoji:"🍘"},
-  {cat:"Snacks & sec", name:"Dattes",            spec:"500g / sachet",      price:4.20, unit:"sachet", emoji:"🫐"},
+  // Snacks
+  {cat:"Snacks", name:"Cacahuètes nature",  spec:"300g / sachet",      price:2.30,  unit:"sachet", emoji:"🥜"},
+  {cat:"Snacks", name:"Mélange de noix",   spec:"250g / pot",         price:5.90, old:7.50, unit:"pot", emoji:"🥜", tags:"sale"},
+  {cat:"Snacks", name:"Chips d'algues",    spec:"40g / paquet",       price:1.50,  unit:"paquet", emoji:"🍘"},
+  {cat:"Snacks", name:"Dattes",            spec:"500g / sachet",      price:4.20,  unit:"sachet", emoji:"🫐"},
 
-  // Boissons
-  {cat:"Boissons", name:"Lait frais",            spec:"1L / brique",        price:1.40, unit:"brique", emoji:"🥛", tags:"hot"},
-  {cat:"Boissons", name:"Jus d'orange",         spec:"1L / bouteille",     price:2.20, unit:"bouteille", emoji:"🍊"},
-  {cat:"Boissons", name:"Eau minérale",         spec:"1,5L / bouteille",   price:0.60, old:0.80, unit:"bouteille", emoji:"💧", tags:"sale"},
-  {cat:"Boissons", name:"Thé vert",             spec:"20 sachets / boîte", price:2.80, unit:"boîte",  emoji:"🍵"},
+  // Produits pour animaux
+  {cat:"Produits pour animaux", name:"Croquettes pour chien", spec:"1kg / sac",  price:6.50, unit:"sac", emoji:"🦴"},
+  {cat:"Produits pour animaux", name:"Croquettes pour chat",  spec:"1kg / sac",  price:5.90, unit:"sac", emoji:"🐱"},
 
-  // Épicerie & bazar
-  {cat:"Épicerie & bazar", name:"Mouchoirs",     spec:"6 paquets / lot",    price:4.90, unit:"lot",   emoji:"🧻"},
-  {cat:"Épicerie & bazar", name:"Liquide vaisselle", spec:"500ml / bouteille", price:2.10, unit:"bouteille", emoji:"🧴"},
-  {cat:"Épicerie & bazar", name:"Lessive",       spec:"2L / bouteille",     price:7.50, unit:"bouteille", emoji:"🧺"},
-  {cat:"Épicerie & bazar", name:"Sacs congélation",  spec:"Grande taille, 50 pièces / boîte", price:1.80, unit:"boîte", emoji:"🛍️"},
+  // Matériel de cuisine
+  {cat:"Matériel de cuisine", name:"Ustensiles de cuisine", spec:"Lot assorti",   price:4.50, unit:"lot",  emoji:"🍳"},
+  {cat:"Matériel de cuisine", name:"Vaisselle assortie",    spec:"1 pièce",       price:3.50, unit:"pièce", emoji:"🍽️"},
+
+  // Produits de ménage
+  {cat:"Produits de ménage", name:"Liquide vaisselle", spec:"500ml / bouteille", price:2.10, unit:"bouteille", emoji:"🧴"},
+  {cat:"Produits de ménage", name:"Lessive",           spec:"2L / bouteille",   price:7.50, unit:"bouteille", emoji:"🧺"},
+  {cat:"Produits de ménage", name:"Mouchoirs",         spec:"6 paquets / lot",  price:4.90, unit:"lot",   emoji:"🧻"},
+
+  // Fournitures scolaires
+  {cat:"Fournitures scolaires", name:"Cahier",    spec:"96 pages, 1 pièce",   price:1.20, unit:"pièce", emoji:"📓"},
+  {cat:"Fournitures scolaires", name:"Stylo bille", spec:"Lot de 4",          price:1.50, unit:"lot",   emoji:"🖊️"},
+
+  // Literie, rideaux & tapis
+  {cat:"Literie, rideaux & tapis", name:"Matelas",  spec:"1 place",            price:49.90,  unit:"pièce", emoji:"🛏️"},
+  {cat:"Literie, rideaux & tapis", name:"Rideaux",  spec:"Paire",              price:19.90,  unit:"paire", emoji:"🪟"},
+  {cat:"Literie, rideaux & tapis", name:"Tapis",     spec:"80 × 120 cm",        price:14.90,  unit:"pièce", emoji:"🧶"},
 ];
 
 /* ============ Rendu ============ */

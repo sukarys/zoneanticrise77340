@@ -45,7 +45,7 @@
 
   .topbar-info{background:var(--brand-dark);color:#fff;font-size:13px}
   .topbar-info .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:9px 20px}
-  .topbar-info a{color:#fff}
+  .topbar-info a{color:#fff;text-decoration:none}
 
   /* ===== Fil d'Ariane ===== */
   .breadcrumb{background:var(--paper);border-bottom:1px solid var(--line)}

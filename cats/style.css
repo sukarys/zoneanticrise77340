@@ -231,6 +231,14 @@
   .promo-card .pc-name{font-weight:700;font-size:13px;line-height:1.35;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .promo-card .pc-price{font-size:18px;font-weight:900;color:var(--brand-dark)}
 
+  /* ===== Produits à moins de 1 € ===== */
+  .under1{margin-top:30px}
+  .under1-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .under1-head .section-title{margin:0}
+  .under1-sub{color:var(--sub);font-size:14px;margin-top:4px}
+  .under1-all{background:none;border:none;color:var(--brand-dark);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+  .under1-all:hover{color:var(--brand)}
+
   /* ===== Layout résultats : barre latérale + grille ===== */
   .result-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
   .side-bar{display:flex;flex-direction:column;gap:18px;position:sticky;top:16px}

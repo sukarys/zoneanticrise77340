@@ -120,8 +120,10 @@ function renderSideCats(){
 
 function renderSidePromo(){
   const p = PROMOS[0];
+  sidePromo.dataset.group = p.group;
   sidePromo.innerHTML = `<div class="sp-badge">${CURRENCY}${fmtPrice(p.price)}</div><div class="sp-emoji">${p.emoji}</div><div class="sp-title">${p.name}</div>`;
 }
+sidePromo.addEventListener("click", () => selectGroup(sidePromo.dataset.group));
 
 function renderRecos(){
   const byCat = {};
@@ -299,18 +301,21 @@ function openDetail(i){
 }
 
 const PROMOS = [
-  {emoji:"🧸", name:"Jouet en peluche — promo semaine", price:4.99},
-  {emoji:"🍿", name:"Snacks & bonbons — promo semaine", price:2.99},
-  {emoji:"🎁", name:"Article maison — promo semaine", price:1.99}
+  {emoji:"🧸", name:"Jouet en peluche — promo semaine", price:4.99, group:"jouets"},
+  {emoji:"🍿", name:"Snacks & bonbons — promo semaine", price:2.99, group:"alimentation"},
+  {emoji:"🎁", name:"Article maison — promo semaine", price:1.99, group:"maison"}
 ];
 let pIdx = 0;
 const promoTrack = document.getElementById("promoTrack");
 const promoDots = document.getElementById("promoDots");
 function renderPromo(){
   promoTrack.innerHTML = PROMOS.map((p,i) =>
-    `<div class="promo-slide p${i+1}"><div class="promo-badge"><span class="pb-big">BONS<br>PLANS</span><span class="pb-sub">${p.emoji}</span></div><div class="promo-info"><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div></div>`
+    `<div class="promo-slide p${i+1}" data-group="${p.group}"><div class="promo-badge"><span class="pb-big">BONS<br>PLANS</span><span class="pb-sub">${p.emoji}</span></div><div class="promo-info"><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div></div>`
   ).join("");
   promoDots.innerHTML = PROMOS.map((_,i) => `<button data-i="${i}" class="${i===0?"active":""}"></button>`).join("");
+  promoTrack.querySelectorAll(".promo-slide").forEach(s => {
+    s.addEventListener("click", () => selectGroup(s.dataset.group));
+  });
 }
 function showPromo(i){
   pIdx = (i + PROMOS.length) % PROMOS.length;

@@ -18,6 +18,7 @@ const grid   = document.getElementById("grid");
 const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
+const sortEl = document.getElementById("sortSelect");
 const emptyEl= document.getElementById("empty");
 const catalogView= document.getElementById("catalogView");
 const crumbEl= document.getElementById("crumb");
@@ -154,6 +155,15 @@ function render(){
     return okGrp && okCat && okKw;
   });
 
+  const sort = sortEl.value;
+  const sorted = list.slice().sort((a,b) => {
+    if (sort==="name-asc")  return a.p.name.localeCompare(b.p.name, "fr");
+    if (sort==="name-desc") return b.p.name.localeCompare(a.p.name, "fr");
+    if (sort==="price-asc")  return a.p.price - b.p.price;
+    if (sort==="price-desc") return b.p.price - a.p.price;
+    return 0;
+  });
+
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
   const isHome = activeGroup === "all" && !activeCat && !kw;
@@ -162,7 +172,7 @@ function render(){
   catalogView.style.display = "block";
   crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
 
-  grid.innerHTML = list.map(o => `
+  grid.innerHTML = sorted.map(o => `
     <div class="card" data-idx="${o.i}">
       <div class="thumb">${o.p.emoji}</div>
       <div class="name">${o.p.name}</div>
@@ -330,6 +340,7 @@ promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo
 setInterval(() => showPromo(pIdx+1), 4500);
 
 search.addEventListener("input", () => { closeDetail(); render(); });
+sortEl.addEventListener("change", () => render());
 mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");

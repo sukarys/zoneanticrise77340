@@ -85,14 +85,23 @@
 
   .toolbar{margin:22px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px}
   .view-switch{display:flex;align-items:center;gap:6px}
-  .view-switch button{width:38px;height:38px;border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--brand-dark);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .view-switch button{width:38px;height:38px;border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .view-switch button svg{width:19px;height:19px;display:block;fill:currentColor}
   .view-switch button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .view-switch button:hover{border-color:var(--brand)}
+  .view-switch button:hover{border-color:var(--brand);color:var(--brand)}
+  .view-switch button.active:hover{color:#fff}
+  .card .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
   #grid.compact{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  #grid.dense{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  #grid.dense .card{padding:12px}
+  #grid.dense .thumb{font-size:28px}
+  #grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  #grid.wide .card{flex-direction:row;align-items:center;gap:14px}
+  #grid.wide .card .thumb{width:96px;flex:0 0 96px;font-size:32px}
+  #grid.wide .card .price-row{margin-top:6px;padding-top:0}
   #grid.list{grid-template-columns:1fr;gap:10px}
   #grid.list .card{flex-direction:row;align-items:center;gap:16px}
   #grid.list .card .thumb{width:84px;flex:0 0 84px;font-size:34px}
-  #grid.list .card .name{flex:1}
   .sort-bar{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--sub);white-space:nowrap}
   .sort-bar label{font-weight:700;color:var(--sub);font-size:15px}
   .sort-bar select{display:none}

@@ -135,6 +135,7 @@ function renderTheme(){
       <div class="tr-badge">Dès €${fmtPrice(min)}</div>
       <div class="tr-size">${items.length} articles</div>
     </div>`;
+  themeBanner.onclick = () => selectGroup(g.id);
 }
 
 function renderPromos(){

@@ -479,6 +479,13 @@ const homeBrand = document.querySelector('[data-action="home"]');
 if(homeBrand) homeBrand.addEventListener("click", goHome);
 const bonsBtn = document.querySelector('[data-action="bonsplans"]');
 if(bonsBtn) bonsBtn.addEventListener("click", goBonsPlans);
+const backTop = document.getElementById("backTop");
+if(backTop){
+  const onBackTopScroll = () => backTop.classList.toggle("show", window.scrollY > 400);
+  window.addEventListener("scroll", onBackTopScroll, {passive:true});
+  backTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+  onBackTopScroll();
+}
 mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");

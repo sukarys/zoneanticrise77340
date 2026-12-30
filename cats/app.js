@@ -117,7 +117,7 @@ function selectGroup(gid){
 }
 
 function renderVedettes(){
-  vedetteTrack.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
+  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
     const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
     const icon = g.photo ? "" : (VED_ICONS[g.id] || `<span class="cc-emoji">${g.icon}</span>`);
     return `<div class="cat-card" data-group="${g.id}">

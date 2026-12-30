@@ -53,6 +53,7 @@
   .breadcrumb .crumb-link{color:var(--brand-dark);font-weight:700;cursor:pointer}
   .breadcrumb .crumb-link:hover{text-decoration:underline}
   .breadcrumb .sep{margin:0 6px;color:var(--sub)}
+  #mainCrumb{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 18px;margin-bottom:16px;font-size:15px;color:var(--sub)}
 
   /* ===== Barre de catégories (arbre 2 niveaux) ===== */
   .cats-bar{background:var(--brand-dark);position:relative;z-index:30}

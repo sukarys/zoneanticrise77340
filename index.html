@@ -360,17 +360,19 @@
       <div class="promos-track" id="promosTrack"></div>
     </section>
 
-    <p class="intro">
-      <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
-      Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
-      linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
-    </p>
-    <div class="toolbar">
-      <span class="count" id="count"></span>
-    </div>
+    <div id="catalogView">
+      <p class="intro">
+        <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
+        Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
+        linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
+      </p>
+      <div class="toolbar">
+        <span class="count" id="count"></span>
+      </div>
 
-    <section class="grid" id="grid"></section>
-    <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+      <section class="grid" id="grid"></section>
+      <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+    </div>
   </div>
   <div id="detailView" style="display:none"></div>
 </main>
@@ -459,6 +461,7 @@ const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const emptyEl= document.getElementById("empty");
+const catalogView= document.getElementById("catalogView");
 const crumbEl= document.getElementById("crumb");
 const listViewEl= document.getElementById("listView");
 const detailViewEl= document.getElementById("detailView");
@@ -554,6 +557,7 @@ function render(){
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
+  catalogView.style.display = (activeGroup !== "all" || activeCat || kw) ? "block" : "none";
   crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
 
   grid.innerHTML = list.map(o => `

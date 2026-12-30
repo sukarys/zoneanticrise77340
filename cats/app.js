@@ -225,10 +225,12 @@ function render(){
   grid.innerHTML = sorted.map(o => `
     <div class="card" data-idx="${o.i}">
       <div class="thumb">${o.p.emoji}</div>
-      <div class="name">${o.p.name}</div>
-      <div class="ref">Ref. ${o.p.ref}</div>
-      <div class="price-row">
-        <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.p.price)}</span>
+      <div class="body">
+        <div class="name">${o.p.name}</div>
+        <div class="ref">Ref. ${o.p.ref}</div>
+        <div class="price-row">
+          <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.p.price)}</span>
+        </div>
       </div>
     </div>
   `).join("");
@@ -389,9 +391,11 @@ function openDetail(i, record){
           ${related.map(o => `
             <div class="card" data-idx="${o.idx}">
               <div class="thumb">${o.x.emoji}</div>
-              <div class="name">${o.x.name}</div>
-              <div class="ref">Ref. ${o.x.ref}</div>
-              <div class="price-row"><span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.x.price)}</span></div>
+              <div class="body">
+                <div class="name">${o.x.name}</div>
+                <div class="ref">Ref. ${o.x.ref}</div>
+                <div class="price-row"><span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.x.price)}</span></div>
+              </div>
             </div>`).join("")}
         </div>
       </div>
@@ -468,7 +472,7 @@ viewSwitch.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   viewSwitch.querySelectorAll("button").forEach(x => x.classList.toggle("active", x===b));
-  grid.classList.remove("compact","list");
+  grid.classList.remove("compact","dense","wide","list");
   if(b.dataset.view !== "grid") grid.classList.add(b.dataset.view);
 });
 const homeBrand = document.querySelector('[data-action="home"]');

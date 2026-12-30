@@ -1,4 +1,3 @@
-
 const CURRENCY = "€";
 const CAT_MAP = [
   ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
@@ -374,7 +373,7 @@ function openDetail(i, record){
           </div>
           <div class="detail-block">
             <div class="lbl">Disponibilité</div>
-            <a class="detail-cta" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener">Choisir un magasin</a>
+            <a class="detail-cta" href="https://www.google.com/maps/search/?api=1&query=Naumy+Pontault-Combault%2C+Ccial+Carr%C3%A9%2C+77340+Pontault-Combault" target="_blank" rel="noopener">Choisir un magasin</a>
           </div>
           <div class="detail-meta">
             <span><b>Référence :</b> ${p.ref}</span>

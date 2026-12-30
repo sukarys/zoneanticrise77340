@@ -25,7 +25,8 @@
   /* ===== Barre supérieure façon B&M ===== */
   .topbar{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
   .topbar .wrap{display:flex;align-items:center;gap:20px;padding:16px 20px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;cursor:pointer}
+  .brand:hover .brand-slogan .b1,.brand:hover .brand-slogan .b2{opacity:.82}
   .logo{width:62px;height:62px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--brand-dark) 0 18deg,var(--accent) 18deg 36deg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
   .logo-inner{width:36px;height:36px;border-radius:50%;background:var(--brand-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
   .brand-slogan{display:flex;flex-direction:column;line-height:1.12}

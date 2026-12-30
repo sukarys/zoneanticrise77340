@@ -184,6 +184,18 @@ function renderUnder1(){
 
 function fmtPrice(n){ return n.toFixed(2); }
 
+function getFavs(){
+  try { return JSON.parse(localStorage.getItem("za_favoris")) || []; } catch(e) { return []; }
+}
+function isFav(ref){ return getFavs().includes(ref); }
+function toggleFav(ref){
+  const f = getFavs();
+  const i = f.indexOf(ref);
+  if(i >= 0){ f.splice(i, 1); } else { f.push(ref); }
+  localStorage.setItem("za_favoris", JSON.stringify(f));
+  return i < 0;
+}
+
 function renderSideCats(){
   sideCats.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
     const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
@@ -452,6 +464,7 @@ function openDetail(i, record){
   const p = PRODUCTS[i];
   const related = buildRelated(i, p.cat);
   const recoCats = [p.cat, ...(AFFINITY[p.cat] || [])].filter((c, i, arr) => arr.indexOf(c) === i && PRODUCTS.some(x => x.cat === c));
+  const fav = isFav(p.ref);
 
   detailViewEl.innerHTML = `
     <div class="breadcrumb">
@@ -467,10 +480,10 @@ function openDetail(i, record){
             <span class="p">${CURRENCY}${fmtPrice(p.price)}</span>
             <span class="ttc">TAXE INCLUSE</span>
           </div>
-          <div class="detail-block">
-            <div class="lbl">Disponibilité</div>
-            <a class="detail-cta" href="https://www.google.com/maps/search/?api=1&query=Naumy+Pontault-Combault%2C+Ccial+Carr%C3%A9%2C+77340+Pontault-Combault" target="_blank" rel="noopener">Choisir un magasin</a>
-          </div>
+          <button type="button" class="detail-fav ${fav?'is-fav':''}" id="detailFav">
+            <svg class="fav-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.4 5 5.7 5c2 0 3.3 1.1 4.3 2.4L12 9.6l2-2.2C15 6.1 16.3 5 18.3 5c3.3 0 5.1 3.6 3.5 6.8C19.5 16.1 12 21 12 21z"/></svg>
+            <span class="fav-label">${fav?'Retirer des favoris':'Ajouter aux favoris'}</span>
+          </button>
           <div class="detail-meta">
             <span><b>Référence :</b> ${p.ref}</span>
             <span><b>Catégorie :</b> ${p.cat}</span>
@@ -524,6 +537,14 @@ function openDetail(i, record){
   detailViewEl.querySelectorAll(".rec-cat").forEach(b => {
     b.onclick = () => goCat(b.dataset.cat);
   });
+  const favBtn = document.getElementById("detailFav");
+  if(favBtn){
+    favBtn.onclick = () => {
+      const added = toggleFav(p.ref);
+      favBtn.classList.toggle("is-fav", added);
+      favBtn.querySelector(".fav-label").textContent = added ? "Retirer des favoris" : "Ajouter aux favoris";
+    };
+  }
   if(record!==false) pushRoute();
 }
 

@@ -60,6 +60,9 @@
   .breadcrumb{background:var(--paper);border-bottom:1px solid var(--line)}
   .breadcrumb .wrap{padding:10px 20px;font-size:13px;color:var(--sub)}
   .breadcrumb .crumb{color:var(--brand-dark);font-weight:700}
+  .breadcrumb .crumb-link{color:var(--brand-dark);font-weight:700;cursor:pointer}
+  .breadcrumb .crumb-link:hover{text-decoration:underline}
+  .breadcrumb .sep{margin:0 6px;color:var(--sub)}
 
   /* ===== Barre de catégories (arbre 2 niveaux) ===== */
   .cats-bar{background:var(--brand-dark);position:relative;z-index:30}
@@ -302,7 +305,7 @@
 </header>
 
 <nav class="breadcrumb" id="mainCrumb">
-  <div class="wrap">🏠 Accueil / <span class="crumb" id="crumb">Tous les produits</span></div>
+  <div class="wrap"><span class="crumb-link" data-action="home">🏠 Accueil</span><span class="sep">/</span><span class="crumb" id="crumb">Tous les produits</span></div>
 </nav>
 
 <nav class="cats-bar">
@@ -617,6 +620,23 @@ function closeDetail(){
   mainCrumbEl.style.display = "block";
 }
 
+function goHome(){
+  closeDetail();
+  activeGroup = "all";
+  activeCat = null;
+  search.value = "";
+  renderCats();
+  render();
+}
+
+function goCat(cat){
+  const g = TREE.find(x => x.children.includes(cat));
+  closeDetail();
+  if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
+  renderCats();
+  render();
+}
+
 function openDetail(i){
   const p = PRODUCTS[i];
   const related = PRODUCTS.map((x, idx) => ({x, idx}))
@@ -624,7 +644,7 @@ function openDetail(i){
 
   detailViewEl.innerHTML = `
     <div class="breadcrumb">
-      <div class="wrap">🏠 Accueil / ${p.cat} / <span class="crumb">${p.name}</span></div>
+      <div class="wrap"><span class="crumb-link" data-action="home">🏠 Accueil</span><span class="sep">/</span><span class="crumb-link" data-action="cat" data-cat="${p.cat}">${p.cat}</span><span class="sep">/</span><span class="crumb">${p.name}</span></div>
     </div>
     <div class="detail">
       <div class="detail-back"><button id="detailBack" type="button">← Retour</button></div>
@@ -673,6 +693,12 @@ function openDetail(i){
   detailViewEl.querySelectorAll(".card").forEach(c => {
     c.onclick = () => openDetail(+c.dataset.idx);
   });
+  detailViewEl.querySelectorAll(".crumb-link").forEach(l => {
+    l.onclick = () => {
+      if (l.dataset.action === "home") goHome();
+      else goCat(l.dataset.cat);
+    };
+  });
 }
 
 const PROMOS = [
@@ -701,6 +727,7 @@ promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo
 setInterval(() => showPromo(pIdx+1), 4500);
 
 search.addEventListener("input", () => { closeDetail(); render(); });
+mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");
   if (c) openDetail(+c.dataset.idx);

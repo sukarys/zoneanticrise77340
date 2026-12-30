@@ -28,14 +28,15 @@
       <button class="go" type="button" aria-label="Rechercher">🔍</button>
     </label>
     <div class="top-actions">
-      <a class="phone" href="tel:+33170330698"><span class="ic">📞</span>01 70 33 06 98</a>
-      <a class="addr" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener"><span class="ic">📍</span>Magasin</a>
-      <span class="user"><span class="ic">👤</span>Compte</span>
+      <button class="action" type="button" data-action="tendances"><span class="ic">🔥</span>Tendances</button>
+      <a class="action" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener"><span class="ic">📍</span>Nos magasins</a>
+      <span class="action user"><span class="ic">👤</span>Compte</span>
     </div>
   </div>
   <div class="topbar-info">
     <div class="wrap">
       <span>🕐 09:30 – 19:30 · Tous les jours</span>
+      <span>📞 01 70 33 06 98</span>
       <span>🎄 Fermé uniquement Noël et Jour de l'An</span>
       <span>📍 Rue du Bois-Notre-Dame, 77340 Pontault-Combault</span>
     </div>
@@ -114,6 +115,11 @@
           </nav>
           <div class="toolbar">
             <span class="count" id="count"></span>
+            <div class="view-switch" id="viewSwitch">
+              <button type="button" class="active" data-view="grid" aria-label="Grille">⊞</button>
+              <button type="button" data-view="compact" aria-label="Grille compacte">▦</button>
+              <button type="button" data-view="list" aria-label="Liste">☰</button>
+            </div>
             <div class="sort-bar">
               <label for="sortSelect">Trier par :</label>
               <select id="sortSelect">

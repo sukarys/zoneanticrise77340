@@ -160,7 +160,8 @@
   .hero-grid{display:grid;grid-template-columns:210px 1fr 210px;gap:14px;margin:20px 0 4px}
   .hero-side{display:flex;flex-direction:column;gap:14px}
   .hero-main{min-width:0}
-  .hero-mini{position:relative;flex:1;min-height:150px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;padding:16px;overflow:hidden}
+  .hero-mini{position:relative;flex:1;min-height:150px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;padding:16px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .hero-mini:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,70,40,.18)}
   .hero-mini .hm-emoji{font-size:38px}
   .hero-mini .hm-title{font-weight:700;font-size:14px;text-align:center;line-height:1.3}
   .hero-mini .hm-badge{position:absolute;top:12px;left:12px;width:60px;height:60px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -335,12 +336,12 @@
     <div id="homeHero">
     <div class="hero-grid">
       <div class="hero-side hero-left">
-        <div class="hero-mini h1">
+        <div class="hero-mini h1" data-group="maison">
           <div class="hm-badge">€1.99</div>
           <div class="hm-emoji">🎁</div>
           <div class="hm-title">Bons plans maison</div>
         </div>
-        <div class="hero-mini h2">
+        <div class="hero-mini h2" data-group="alimentation">
           <div class="hm-badge">€3.49</div>
           <div class="hm-emoji">🍿</div>
           <div class="hm-title">Snacks & boissons</div>
@@ -357,12 +358,12 @@
         </section>
       </div>
       <div class="hero-side hero-right">
-        <div class="hero-mini h3">
+        <div class="hero-mini h3" data-group="hygiene">
           <div class="hm-badge">€2.99</div>
           <div class="hm-emoji">🧴</div>
           <div class="hm-title">Hygiène & beauté</div>
         </div>
-        <div class="hero-mini h4">
+        <div class="hero-mini h4" data-group="jouets">
           <div class="hm-badge">€4.99</div>
           <div class="hm-emoji">🧸</div>
           <div class="hm-title">Jouets & peluches</div>
@@ -803,6 +804,9 @@ mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");
   if (c) openDetail(+c.dataset.idx);
+});
+document.querySelectorAll(".hero-mini[data-group]").forEach(el => {
+  el.addEventListener("click", () => selectGroup(el.dataset.group));
 });
 renderVedettes();
 renderTheme();

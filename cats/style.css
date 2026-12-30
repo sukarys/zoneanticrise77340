@@ -269,7 +269,7 @@
   }
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
-    .vedette-track{grid-template-columns:1fr}
+    .vedette-track{grid-template-columns:repeat(4,1fr)}
     .theme-banner{grid-template-columns:1fr}
     .result-layout{grid-template-columns:1fr}
     .side-bar{position:static}

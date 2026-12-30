@@ -264,14 +264,14 @@
   .side-cats{background:transparent;border:none;padding:0;box-shadow:none}
   .side-title{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:10px}
   #sideCats{display:flex;flex-direction:column;gap:12px}
-  .side-cat-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
-  .side-cat-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,70,40,.18)}
-  .scc-media{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(from 0deg,var(--brand) 0 18deg,var(--brand-dark) 18deg 36deg);background-size:cover;background-position:center;overflow:hidden}
-  .side-cat-card:nth-child(2n) .scc-media{background:linear-gradient(135deg,#f7c119,#e8a90a)}
-  .side-cat-card:nth-child(3n) .scc-media{background:linear-gradient(135deg,var(--brand-dark),var(--brand))}
-  .scc-emoji{font-size:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-  .scc-tag{position:absolute;top:10px;left:10px;background:var(--brand);color:#fff;font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-  .scc-name{padding:10px 12px;font-weight:700;font-size:13px;color:var(--ink);line-height:1.3}
+  .side-cat-card{background:none;border:none;border-radius:var(--radius);cursor:pointer;box-shadow:none;transition:transform .15s;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0}
+  .side-cat-card:hover{transform:translateY(-3px)}
+  .scc-media{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbeed2;overflow:hidden}
+  .side-cat-card:nth-child(2n) .scc-media{background:#fbe3e6}
+  .side-cat-card:nth-child(3n) .scc-media{background:#fbeed2}
+  .scc-emoji{font-size:28px;filter:none}
+  .scc-tag{display:none}
+  .scc-name{padding:0;font-weight:700;font-size:12.5px;color:var(--ink);line-height:1.3;text-align:center}
   .result-main{min-width:0}
   .recos{margin-top:28px}
 

@@ -1,3 +1,4 @@
+
   :root{
     --bg:#fdf7e8;
     --paper:#fffdf7;
@@ -109,7 +110,7 @@
   .dd-arrow{font-size:15px;color:var(--brand)}
   .dd-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.16);overflow:hidden;display:none;padding:4px}
   .dd.open .dd-menu{display:block}
-  .dd-menu button{display:block;width:100%;text-align:left;font-family:inherit;font-size:17px;font-weight:600;color:var(--brand-dark);background:none;border-radius:8px;padding:12px 14px;cursor:pointer;white-space:nowrap}
+  .dd-menu button{display:block;width:100%;text-align:left;font-family:inherit;font-size:17px;font-weight:600;color:var(--brand-dark);background:none;border:none;border-radius:8px;padding:12px 14px;cursor:pointer;white-space:nowrap}
   .dd-menu button:hover,.dd-menu button.active{background:var(--bg);color:var(--brand)}
   .sort-bar select:focus{outline:2px solid var(--accent);border-color:var(--brand)}
   .count{font-size:15px;color:var(--sub);white-space:nowrap}
@@ -135,6 +136,14 @@
     text-align:center;color:var(--sub);padding:60px 0;font-size:15px;
     background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius);
   }
+
+  /* ===== Pagination ===== */
+  .pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+  .pagination button{min-width:38px;height:38px;padding:0 10px;border:1px solid var(--line);background:var(--paper);border-radius:10px;color:var(--brand-dark);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+  .pagination button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+  .pagination button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .pagination button:disabled{opacity:.4;cursor:default}
+  .pagination .pg-ellipsis{color:var(--sub);padding:0 4px}
 
   /* ===== Fiche produit ===== */
   .detail{padding:20px 0 8px}

@@ -1,0 +1,2 @@
+line1: lang="fr" ok
+line2: prix €1.99

@@ -57,15 +57,15 @@
   #mainCrumb{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 18px;margin-bottom:16px;font-size:15px;color:var(--sub)}
 
   /* ===== Barre de catégories (arbre 2 niveaux) ===== */
-  .cats-bar{background:var(--brand-dark);position:relative;z-index:30}
+  .cats-bar{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:30}
   .cats-bar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:0 16px}
   .cat-group{position:relative}
   .cat-group > .group-btn{
-    background:none;border:none;color:#fff;font-family:inherit;font-size:12px;font-weight:700;
+    background:none;border:none;color:var(--brand-dark);font-family:inherit;font-size:12px;font-weight:700;
     letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:14px 10px;opacity:.82;white-space:nowrap;
   }
   .cat-group:hover > .group-btn,.cat-group.open > .group-btn{opacity:1}
-  .cat-group.active > .group-btn{opacity:1;border-bottom:2px solid var(--accent)}
+  .cat-group.active > .group-btn{opacity:1;border-bottom:2px solid var(--brand-dark)}
   .cat-menu{
     position:absolute;top:100%;left:0;min-width:230px;background:var(--paper);border:1px solid var(--line);
     border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:8px 0;display:none;z-index:40;

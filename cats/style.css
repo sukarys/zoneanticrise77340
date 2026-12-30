@@ -310,10 +310,10 @@
   footer .social.ig{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888)}
   footer .social.tt{background:#000}
 
-  .back-top{position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;background:var(--brand);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(156,13,36,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;z-index:900}
+  .back-top{position:fixed;right:34px;bottom:24px;width:56px;height:56px;border-radius:50%;background:var(--brand);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(156,13,36,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;z-index:900}
   .back-top.show{opacity:1;visibility:visible;transform:translateY(0)}
   .back-top:hover{background:var(--brand-dark);transform:translateY(-2px)}
-  .back-top svg{width:22px;height:22px;fill:#fff}
+  .back-top svg{width:28px;height:28px;fill:#fff}
 
   body{overflow-x:hidden}
   .wrap{padding:0 16px}

@@ -1,3 +1,4 @@
+
 const CURRENCY = "€";
 const CAT_MAP = [
   ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
@@ -377,6 +378,16 @@ setInterval(() => showPromo(pIdx+1), 4500);
 
 search.addEventListener("input", () => { closeDetail(); render(); });
 sortEl.addEventListener("change", () => render());
+const viewSwitch = document.getElementById("viewSwitch");
+viewSwitch.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  viewSwitch.querySelectorAll("button").forEach(x => x.classList.toggle("active", x===b));
+  grid.classList.remove("compact","list");
+  if(b.dataset.view !== "grid") grid.classList.add(b.dataset.view);
+});
+const tendancesBtn = document.querySelector('[data-action="tendances"]');
+if(tendancesBtn) tendancesBtn.addEventListener("click", goHome);
 mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");

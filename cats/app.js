@@ -1,0 +1,342 @@
+const CURRENCY = "€";
+const CAT_MAP = [
+  ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
+  ["Alimentation & snacks", [... CAT_2a, ... CAT_2b, ... CAT_2c]],
+  ["Produits de ménage", [... CAT_3a, ... CAT_3b, ... CAT_3c, ... CAT_3d, ... CAT_3e, ... CAT_3f]],
+  ["Hygiène & beauté", [... CAT_4a, ... CAT_4b, ... CAT_4c, ... CAT_4d, ... CAT_4e]],
+  ["Parfumerie", [... CAT_5a, ... CAT_5b]],
+  ["Textile & hiver", CAT_6a],
+  ["Linge de maison", [... CAT_7a, ... CAT_7b, ... CAT_7c, ... CAT_7d, ... CAT_7e]],
+  ["Maison & loisirs", [... CAT_8a, ... CAT_8b, ... CAT_8c, ... CAT_8d, ... CAT_8e, ... CAT_8f, ... CAT_8g, ... CAT_8h]],
+  ["Jouets & peluches", [... CAT_9a, ... CAT_9b, ... CAT_9c, ... CAT_9d, ... CAT_9e, ... CAT_9f, ... CAT_9g, ... CAT_9h]]
+];
+const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
+  arr.map(p => ({ cat, emoji: p.emoji, name: p.name, ref: p.ref, price: p.price }))
+);
+
+const grid   = document.getElementById("grid");
+const catsEl = document.getElementById("cats");
+const search = document.getElementById("search");
+const countEl= document.getElementById("count");
+const emptyEl= document.getElementById("empty");
+const catalogView= document.getElementById("catalogView");
+const crumbEl= document.getElementById("crumb");
+const listViewEl= document.getElementById("listView");
+const detailViewEl= document.getElementById("detailView");
+const mainCrumbEl= document.getElementById("mainCrumb");
+const vedetteTrack= document.getElementById("vedetteTrack");
+const themeBanner= document.getElementById("themeBanner");
+const promosTrack= document.getElementById("promosTrack");
+const homeHero= document.getElementById("homeHero");
+const resultLayout= document.getElementById("resultLayout");
+const sidePromo= document.getElementById("sidePromo");
+const sideCats= document.getElementById("sideCats");
+const recoTrack= document.getElementById("recoTrack");
+
+const CAT_EMOJI = {};
+PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
+
+const TREE = [
+  {id:"all", label:"Tous", short:"Tous", icon:"🏠", children:[]},
+  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", children:["Matériel de cuisine"]},
+  {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
+  {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", children:["Alimentation & snacks"]},
+  {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", children:["Hygiène & beauté","Parfumerie"]},
+  {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", children:["Jouets & peluches"]},
+  {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", children:["Produits de ménage"]}
+];
+let activeGroup = "all";
+let activeCat = null;
+
+function groupById(id){ return TREE.find(g => g.id === id); }
+
+function selectGroup(gid){
+  closeDetail();
+  activeGroup = gid;
+  activeCat = null;
+  renderCats();
+  render();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderVedettes(){
+  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
+    return `<div class="vedette" data-group="${g.id}">
+      <div class="v-ico">${g.icon}</div>
+      <div class="v-name">${g.short||g.label}</div>
+    </div>`;
+  }).join("");
+  vedetteTrack.querySelectorAll(".vedette").forEach(v => {
+    v.addEventListener("click", () => selectGroup(v.dataset.group));
+  });
+}
+
+function renderTheme(){
+  const g = groupById("cuisine");
+  const items = PRODUCTS.filter(p => g.children.includes(p.cat));
+  const min = Math.min(...items.map(p => p.price));
+  themeBanner.innerHTML = `
+    <div class="theme-left">
+      <span class="theme-eyebrow">${g.icon} ${g.label}</span>
+      <span class="theme-sub">Ustensiles, verrerie et accessoires de cuisine — ${items.length} articles à prix justes</span>
+    </div>
+    <div class="theme-right">
+      <div class="tr-emoji">${g.icon}</div>
+      <div class="tr-badge">Dès €${fmtPrice(min)}</div>
+      <div class="tr-size">${items.length} articles</div>
+    </div>`;
+}
+
+function renderPromos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  promosTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  promosTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}
+
+function fmtPrice(n){ return n.toFixed(2); }
+
+function renderSideCats(){
+  sideCats.innerHTML = TREE.filter(g => g.id !== "all").map(g => `
+    <div class="side-cat" data-group="${g.id}">
+      <span class="sc-ico">${g.icon}</span><span>${g.short||g.label}</span>
+    </div>`).join("");
+  sideCats.querySelectorAll(".side-cat").forEach(el => {
+    el.addEventListener("click", () => selectGroup(el.dataset.group));
+  });
+}
+
+function renderSidePromo(){
+  const p = PROMOS[0];
+  sidePromo.innerHTML = `<div class="sp-badge">${CURRENCY}${fmtPrice(p.price)}</div><div class="sp-emoji">${p.emoji}</div><div class="sp-title">${p.name}</div>`;
+}
+
+function renderRecos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  recoTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  recoTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}
+
+function render(){
+  const kw = search.value.trim().toLowerCase();
+  const grp = groupById(activeGroup);
+  const list = PRODUCTS.map((p,i) => ({p, i})).filter(o => {
+    const okGrp = activeGroup === "all" || grp.children.includes(o.p.cat);
+    const okCat = !activeCat || o.p.cat === activeCat;
+    const okKw  = !kw || o.p.name.toLowerCase().includes(kw) || o.p.ref.includes(kw);
+    return okGrp && okCat && okKw;
+  });
+
+  countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
+  emptyEl.style.display = list.length ? "none" : "block";
+  const isHome = activeGroup === "all" && !activeCat && !kw;
+  homeHero.style.display = isHome ? "block" : "none";
+  resultLayout.style.display = isHome ? "none" : "grid";
+  catalogView.style.display = "block";
+  crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
+
+  grid.innerHTML = list.map(o => `
+    <div class="card" data-idx="${o.i}">
+      <div class="thumb">${o.p.emoji}</div>
+      <div class="name">${o.p.name}</div>
+      <div class="ref">Ref. ${o.p.ref}</div>
+      <div class="price-row">
+        <span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.p.price)}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderCats(){
+  catsEl.innerHTML = TREE.map(g => {
+    const isActive = activeGroup === g.id;
+    const menu = g.children.length ? `
+      <div class="cat-menu">
+        <div class="menu-head">${g.icon} ${g.label}</div>
+        <button class="menu-all ${!activeCat && isActive ? "active" : ""}" data-group="${g.id}" data-cat="">Tous</button>
+        ${g.children.map(c => `<button data-group="${g.id}" data-cat="${c}" class="${activeCat===c?"active":""}"><span>${CAT_EMOJI[c]||"•"}</span>${c}</button>`).join("")}
+      </div>` : "";
+    return `<div class="cat-group ${isActive?"active":""}" data-group="${g.id}">
+      <button class="group-btn" data-group="${g.id}">${g.icon} ${g.short||g.label}</button>
+      ${menu}
+    </div>`;
+  }).join("");
+
+  catsEl.querySelectorAll(".group-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const gid = btn.dataset.group;
+      closeDetail();
+      activeGroup = gid;
+      activeCat = null;
+      btn.closest(".cat-group").classList.toggle("open");
+      renderCats();
+      render();
+    });
+  });
+  catsEl.querySelectorAll(".cat-menu button").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      closeDetail();
+      activeGroup = btn.dataset.group;
+      activeCat = btn.dataset.cat || null;
+      renderCats();
+      render();
+    });
+  });
+}
+
+function closeDetail(){
+  detailViewEl.style.display = "none";
+  listViewEl.style.display = "block";
+  detailViewEl.innerHTML = "";
+  mainCrumbEl.style.display = "block";
+}
+
+function goHome(){
+  closeDetail();
+  activeGroup = "all";
+  activeCat = null;
+  search.value = "";
+  renderCats();
+  render();
+}
+
+function goCat(cat){
+  const g = TREE.find(x => x.children.includes(cat));
+  closeDetail();
+  if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
+  renderCats();
+  render();
+}
+
+function openDetail(i){
+  const p = PRODUCTS[i];
+  const related = PRODUCTS.map((x, idx) => ({x, idx}))
+    .filter(o => o.x.cat === p.cat && o.idx !== i).slice(0, 12);
+
+  detailViewEl.innerHTML = `
+    <div class="breadcrumb">
+      <div class="wrap"><span class="crumb-link" data-action="home">🏠 Accueil</span><span class="sep">/</span><span class="crumb-link" data-action="cat" data-cat="${p.cat}">${p.cat}</span><span class="sep">/</span><span class="crumb">${p.name}</span></div>
+    </div>
+    <div class="detail">
+      <div class="detail-back"><button id="detailBack" type="button">← Retour</button></div>
+      <div class="detail-grid">
+        <div class="detail-gallery"><div class="detail-main">${p.emoji}</div></div>
+        <div class="detail-info">
+          <h1>${p.name}</h1>
+          <div class="detail-price">
+            <span class="p">${CURRENCY}${fmtPrice(p.price)}</span>
+            <span class="ttc">TAXE INCLUSE</span>
+          </div>
+          <div class="detail-block">
+            <div class="lbl">Disponibilité</div>
+            <a class="detail-cta" href="https://www.google.com/maps/search/?api=1&query=48.777427995578115,2.6031307389406177" target="_blank" rel="noopener">Choisir un magasin</a>
+          </div>
+          <div class="detail-meta">
+            <span><b>Référence :</b> ${p.ref}</span>
+            <span><b>Catégorie :</b> ${p.cat}</span>
+          </div>
+        </div>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><div>Catégorie</div><div>${p.cat}</div></div>
+        <div class="spec-row"><div>Référence</div><div>${p.ref}</div></div>
+      </div>
+      <div class="related">
+        <h2>${related.length} autre${related.length > 1 ? "s" : ""} produit${related.length > 1 ? "s" : ""} de la même catégorie :</h2>
+        <div class="related-track">
+          ${related.map(o => `
+            <div class="card" data-idx="${o.idx}">
+              <div class="thumb">${o.x.emoji}</div>
+              <div class="name">${o.x.name}</div>
+              <div class="ref">Ref. ${o.x.ref}</div>
+              <div class="price-row"><span class="price"><span class="cur">${CURRENCY}</span>${fmtPrice(o.x.price)}</span></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  listViewEl.style.display = "none";
+  detailViewEl.style.display = "block";
+  mainCrumbEl.style.display = "none";
+  window.scrollTo(0, 0);
+
+  document.getElementById("detailBack").onclick = closeDetail;
+  detailViewEl.querySelectorAll(".card").forEach(c => {
+    c.onclick = () => openDetail(+c.dataset.idx);
+  });
+  detailViewEl.querySelectorAll(".crumb-link").forEach(l => {
+    l.onclick = () => {
+      if (l.dataset.action === "home") goHome();
+      else goCat(l.dataset.cat);
+    };
+  });
+}
+
+const PROMOS = [
+  {emoji:"🧸", name:"Jouet en peluche — promo semaine", price:4.99},
+  {emoji:"🍿", name:"Snacks & bonbons — promo semaine", price:2.99},
+  {emoji:"🎁", name:"Article maison — promo semaine", price:1.99}
+];
+let pIdx = 0;
+const promoTrack = document.getElementById("promoTrack");
+const promoDots = document.getElementById("promoDots");
+function renderPromo(){
+  promoTrack.innerHTML = PROMOS.map((p,i) =>
+    `<div class="promo-slide p${i+1}"><div class="promo-badge"><span class="pb-big">BONS<br>PLANS</span><span class="pb-sub">${p.emoji}</span></div><div class="promo-info"><div class="p-name">${p.name}</div><div class="p-price">${CURRENCY}${fmtPrice(p.price)}</div></div></div>`
+  ).join("");
+  promoDots.innerHTML = PROMOS.map((_,i) => `<button data-i="${i}" class="${i===0?"active":""}"></button>`).join("");
+}
+function showPromo(i){
+  pIdx = (i + PROMOS.length) % PROMOS.length;
+  promoTrack.style.transform = `translateX(-${pIdx*100}%)`;
+  promoDots.querySelectorAll("button").forEach((d,k) => d.classList.toggle("active", k===pIdx));
+}
+renderPromo();
+renderSidePromo();
+document.getElementById("promoPrev").onclick = () => showPromo(pIdx-1);
+document.getElementById("promoNext").onclick = () => showPromo(pIdx+1);
+promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo(+b.dataset.i); };
+setInterval(() => showPromo(pIdx+1), 4500);
+
+search.addEventListener("input", () => { closeDetail(); render(); });
+mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
+grid.addEventListener("click", e => {
+  const c = e.target.closest(".card");
+  if (c) openDetail(+c.dataset.idx);
+});
+document.querySelectorAll(".hero-mini[data-group]").forEach(el => {
+  el.addEventListener("click", () => selectGroup(el.dataset.group));
+});
+renderVedettes();
+renderTheme();
+renderPromos();
+renderSideCats();
+renderRecos();
+renderCats();
+render();

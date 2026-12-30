@@ -56,6 +56,11 @@ const TREE = [
   {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", photo:"", badge:"", children:["Produits de ménage"]}
 ];
 const FEATURED_IDS = ["cuisine","maison","alimentation"];
+const VED_ICONS = {
+  cuisine: "<svg class='cc-icon' viewBox='0 0 24 24'><circle cx='10' cy='12' r='6'/><path d='M16 12h5M3 12h2'/></svg>",
+  maison: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg>",
+  alimentation: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M9 3h6v3l1.5 3v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9L9 6z'/><path d='M9 12h6'/></svg>"
+};
 let activeGroup = "all";
 let activeCat = null;
 let detailIdx = null;
@@ -105,15 +110,10 @@ function selectGroup(gid){
 function renderVedettes(){
   vedetteTrack.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
     const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
-    const emoji = g.photo ? "" : `<span class="cc-emoji">${g.icon}</span>`;
-    const badge = g.badge ? `<span class="cc-badge">${g.badge}</span>` : "";
+    const icon = g.photo ? "" : (VED_ICONS[g.id] || `<span class="cc-emoji">${g.icon}</span>`);
     return `<div class="cat-card" data-group="${g.id}">
-      <div class="cc-media" ${bg}>
-        ${emoji}
-        <span class="cc-tag">${g.short||g.label}</span>
-        ${badge}
-      </div>
-      <div class="cc-name">${g.label}</div>
+      <div class="cc-media" ${bg}>${icon}</div>
+      <div class="cc-name">${g.short||g.label}</div>
     </div>`;
   }).join("");
   vedetteTrack.querySelectorAll(".cat-card").forEach(v => {

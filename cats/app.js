@@ -39,13 +39,13 @@ const CAT_EMOJI = {};
 PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
 
 const TREE = [
-  {id:"all", label:"Tous", short:"Tous", icon:"🏠", children:[]},
-  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", children:["Matériel de cuisine"]},
-  {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
-  {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", children:["Alimentation & snacks"]},
-  {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", children:["Hygiène & beauté","Parfumerie"]},
-  {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", children:["Jouets & peluches"]},
-  {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", children:["Produits de ménage"]}
+  {id:"all", label:"Tous", short:"Tous", icon:"🏠", photo:"", badge:"", children:[]},
+  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", photo:"", badge:"", children:["Matériel de cuisine"]},
+  {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", photo:"", badge:"", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
+  {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", photo:"", badge:"", children:["Alimentation & snacks"]},
+  {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", photo:"", badge:"", children:["Hygiène & beauté","Parfumerie"]},
+  {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", photo:"", badge:"", children:["Jouets & peluches"]},
+  {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", photo:"", badge:"", children:["Produits de ménage"]}
 ];
 let activeGroup = "all";
 let activeCat = null;
@@ -90,12 +90,19 @@ function selectGroup(gid){
 
 function renderVedettes(){
   vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
-    return `<div class="vedette" data-group="${g.id}">
-      <div class="v-ico">${g.icon}</div>
-      <div class="v-name">${g.short||g.label}</div>
+    const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
+    const emoji = g.photo ? "" : `<span class="cc-emoji">${g.icon}</span>`;
+    const badge = g.badge ? `<span class="cc-badge">${g.badge}</span>` : "";
+    return `<div class="cat-card" data-group="${g.id}">
+      <div class="cc-media" ${bg}>
+        ${emoji}
+        <span class="cc-tag">${g.short||g.label}</span>
+        ${badge}
+      </div>
+      <div class="cc-name">${g.label}</div>
     </div>`;
   }).join("");
-  vedetteTrack.querySelectorAll(".vedette").forEach(v => {
+  vedetteTrack.querySelectorAll(".cat-card").forEach(v => {
     v.addEventListener("click", () => selectGroup(v.dataset.group));
   });
 }

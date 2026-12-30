@@ -451,6 +451,7 @@ function openDetail(i, record){
   detailIdx = i;
   const p = PRODUCTS[i];
   const related = buildRelated(i, p.cat);
+  const recoCats = [p.cat, ...(AFFINITY[p.cat] || [])].filter((c, i, arr) => arr.indexOf(c) === i && PRODUCTS.some(x => x.cat === c));
 
   detailViewEl.innerHTML = `
     <div class="breadcrumb">
@@ -479,6 +480,12 @@ function openDetail(i, record){
       <div class="spec-table">
         <div class="spec-row"><div>Catégorie</div><div>${p.cat}</div></div>
         <div class="spec-row"><div>Référence</div><div>${p.ref}</div></div>
+      </div>
+      <div class="rec-cats">
+        <h2>Catégories recommandées</h2>
+        <div class="rec-cats-row">
+          ${recoCats.map(c => `<button type="button" class="rec-cat" data-cat="${c}">${c}</button>`).join("")}
+        </div>
       </div>
       <div class="related">
         <h2>Vous aimerez aussi</h2>
@@ -513,6 +520,9 @@ function openDetail(i, record){
       if (l.dataset.action === "home") goHome();
       else goCat(l.dataset.cat);
     };
+  });
+  detailViewEl.querySelectorAll(".rec-cat").forEach(b => {
+    b.onclick = () => goCat(b.dataset.cat);
   });
   if(record!==false) pushRoute();
 }

@@ -1,4 +1,3 @@
-
   :root{
     --bg:#fdf7e8;
     --paper:#fffdf7;
@@ -189,7 +188,7 @@
   /* ===== Layout résultats : barre latérale + grille ===== */
   .result-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
   .side-bar{display:flex;flex-direction:column;gap:18px;position:sticky;top:16px}
-  .side-promo{border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;min-height:190px;position:relative;overflow:hidden;text-align:center}
+  .side-promo{border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;min-height:190px;position:relative;overflow:hidden;text-align:center;cursor:pointer}
   .side-promo.sp1{background:repeating-conic-gradient(from 0deg,var(--brand) 0 18deg,var(--brand-dark) 18deg 36deg)}
   .side-promo .sp-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--brand-dark);font-weight:900;font-size:14px;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
   .side-promo .sp-emoji{font-size:42px}
@@ -206,7 +205,7 @@
   .promo{margin:20px 0 4px}
   .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
   .promo-track{display:flex;transition:transform .45s ease}
-  .promo-slide{flex:0 0 100%;min-height:190px;display:flex;align-items:center;justify-content:center;gap:24px;padding:24px 28px;color:#fff}
+  .promo-slide{flex:0 0 100%;min-height:190px;display:flex;align-items:center;justify-content:center;gap:24px;padding:24px 28px;color:#fff;cursor:pointer}
   .promo-slide.p1{background:repeating-conic-gradient(from 0deg,var(--brand) 0 18deg,var(--brand-dark) 18deg 36deg)}
   .promo-slide.p2{background:repeating-conic-gradient(from 0deg,#f7c119 0 18deg,#e8a90a 18deg 36deg);color:var(--brand-dark)}
   .promo-slide.p2 .promo-badge{background:rgba(156,13,36,.12);border-color:rgba(156,13,36,.55)}

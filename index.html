@@ -121,8 +121,21 @@
               <button type="button" data-view="list" aria-label="Liste">☰</button>
             </div>
             <div class="sort-bar">
-              <label for="sortSelect">Trier par :</label>
-              <select id="sortSelect">
+              <label>Trier par :</label>
+              <div class="dd" id="sortDD">
+                <button type="button" class="dd-btn" id="sortDDBtn">
+                  <span id="sortDDLabel">Pertinence</span>
+                  <span class="dd-arrow">▾</span>
+                </button>
+                <div class="dd-menu" id="sortDDMenu">
+                  <button type="button" data-val="pertinence">Pertinence</button>
+                  <button type="button" data-val="name-asc">Nom, A à Z</button>
+                  <button type="button" data-val="name-desc">Nom, Z à A</button>
+                  <button type="button" data-val="price-asc">Prix, croissant</button>
+                  <button type="button" data-val="price-desc">Prix, décroissant</button>
+                </div>
+              </div>
+              <select id="sortSelect" hidden>
                 <option value="pertinence">Pertinence</option>
                 <option value="name-asc">Nom, A à Z</option>
                 <option value="name-desc">Nom, Z à A</option>

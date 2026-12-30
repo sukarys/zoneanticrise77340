@@ -55,6 +55,7 @@ const TREE = [
   {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", photo:"", badge:"", children:["Jouets & peluches"]},
   {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", photo:"", badge:"", children:["Produits de ménage"]}
 ];
+const FEATURED_IDS = ["cuisine","maison","alimentation"];
 let activeGroup = "all";
 let activeCat = null;
 let detailIdx = null;
@@ -102,7 +103,7 @@ function selectGroup(gid){
 }
 
 function renderVedettes(){
-  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
+  vedetteTrack.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
     const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
     const emoji = g.photo ? "" : `<span class="cc-emoji">${g.icon}</span>`;
     const badge = g.badge ? `<span class="cc-badge">${g.badge}</span>` : "";
@@ -159,11 +160,18 @@ function renderPromos(){
 function fmtPrice(n){ return n.toFixed(2); }
 
 function renderSideCats(){
-  sideCats.innerHTML = TREE.filter(g => g.id !== "all").map(g => `
-    <div class="side-cat" data-group="${g.id}">
-      <span class="sc-ico">${g.icon}</span><span>${g.short||g.label}</span>
-    </div>`).join("");
-  sideCats.querySelectorAll(".side-cat").forEach(el => {
+  sideCats.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
+    const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
+    const emoji = g.photo ? "" : `<span class="scc-emoji">${g.icon}</span>`;
+    return `<div class="side-cat-card" data-group="${g.id}">
+      <div class="scc-media" ${bg}>
+        ${emoji}
+        <span class="scc-tag">${g.short||g.label}</span>
+      </div>
+      <div class="scc-name">${g.label}</div>
+    </div>`;
+  }).join("");
+  sideCats.querySelectorAll(".side-cat-card").forEach(el => {
     el.addEventListener("click", () => selectGroup(el.dataset.group));
   });
 }

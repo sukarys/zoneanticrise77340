@@ -20,6 +20,15 @@ const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
 const sortEl = document.getElementById("sortSelect");
+const sortDD = document.getElementById("sortDD");
+const sortDDBtn = document.getElementById("sortDDBtn");
+const sortDDLabel = document.getElementById("sortDDLabel");
+const sortDDMenu = document.getElementById("sortDDMenu");
+const SORT_LABELS = { "pertinence":"Pertinence", "name-asc":"Nom, A à Z", "name-desc":"Nom, Z à A", "price-asc":"Prix, croissant", "price-desc":"Prix, décroissant" };
+function syncSortLabel(){
+  sortDDLabel.textContent = SORT_LABELS[sortEl.value] || sortEl.value;
+  sortDDMenu.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.val === sortEl.value));
+}
 const emptyEl= document.getElementById("empty");
 const catalogView= document.getElementById("catalogView");
 const crumbEl= document.getElementById("crumb");
@@ -206,6 +215,7 @@ function render(){
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
+  syncSortLabel();
   const isHome = activeGroup === "all" && !activeCat && !kw && !bonsPlans;
   homeHero.style.display = isHome ? "block" : "none";
   resultLayout.style.display = isHome ? "none" : "grid";
@@ -439,6 +449,20 @@ setInterval(() => showPromo(pIdx+1), 4500);
 
 search.addEventListener("input", () => { closeDetail(); render(); });
 sortEl.addEventListener("change", () => render());
+sortDDBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  sortDD.classList.toggle("open");
+});
+sortDDMenu.querySelectorAll("button").forEach(b => {
+  b.addEventListener("click", () => {
+    sortEl.value = b.dataset.val;
+    sortDD.classList.remove("open");
+    render();
+  });
+});
+document.addEventListener("click", e => {
+  if(!sortDD.contains(e.target)) sortDD.classList.remove("open");
+});
 const viewSwitch = document.getElementById("viewSwitch");
 viewSwitch.addEventListener("click", e => {
   const b = e.target.closest("button");

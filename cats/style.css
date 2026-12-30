@@ -180,6 +180,11 @@
   .spec-row:last-child{border-bottom:none}
   .spec-row div{padding:12px 14px;overflow-wrap:break-word}
   .spec-row div:first-child{background:#fbeed2;font-weight:700}
+  .rec-cats{margin-top:28px}
+  .rec-cats h2{font-size:20px;color:var(--brand-dark);margin-bottom:14px}
+  .rec-cats-row{display:flex;flex-wrap:wrap;gap:10px}
+  .rec-cat{background:var(--brand-dark);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .15s,transform .15s}
+  .rec-cat:hover{background:var(--brand);transform:translateY(-2px)}
   .related{margin-top:32px}
   .related h2{font-size:20px;color:var(--brand-dark);margin-bottom:16px}
   .related-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}

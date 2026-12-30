@@ -39,6 +39,7 @@ const mainCrumbEl= document.getElementById("mainCrumb");
 const vedetteTrack= document.getElementById("vedetteTrack");
 const themeBanner= document.getElementById("themeBanner");
 const promosTrack= document.getElementById("promosTrack");
+const under1Track= document.getElementById("under1Track");
 const homeHero= document.getElementById("homeHero");
 const resultLayout= document.getElementById("resultLayout");
 const sidePromo= document.getElementById("sidePromo");
@@ -68,6 +69,7 @@ let activeGroup = "all";
 let activeCat = null;
 let detailIdx = null;
 let bonsPlans = false;
+let under1E = false;
 let page = 1;
 
 function groupById(id){ return TREE.find(g => g.id === id); }
@@ -94,6 +96,7 @@ function applyState(s){
   activeGroup = s.group||"all";
   activeCat = s.cat||null;
   bonsPlans = !!s.bons;
+  under1E = false;
   page = 1;
   if(bonsPlans){ sortEl.value="price-asc"; }
   if(activeGroup==="all"){ search.value=""; }
@@ -106,6 +109,7 @@ function selectGroup(gid){
   activeGroup = gid;
   activeCat = null;
   bonsPlans = false;
+  under1E = false;
   page = 1;
   renderCats();
   render();
@@ -159,6 +163,21 @@ function renderPromos(){
     </div>`;
   }).join("");
   promosTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}
+
+function renderUnder1(){
+  const picks = PRODUCTS.filter(p => p.price < 1).slice(0, 12);
+  under1Track.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  under1Track.querySelectorAll(".promo-card").forEach(c => {
     c.addEventListener("click", () => openDetail(+c.dataset.idx));
   });
 }
@@ -233,7 +252,8 @@ function render(){
     const okGrp = activeGroup === "all" || grp.children.includes(o.p.cat);
     const okCat = !activeCat || o.p.cat === activeCat;
     const okKw  = !kw || o.p.name.toLowerCase().includes(kw) || o.p.ref.includes(kw);
-    return okGrp && okCat && okKw;
+    const okU1  = !under1E || o.p.price < 1;
+    return okGrp && okCat && okKw && okU1;
   });
 
   const sort = sortEl.value;
@@ -248,11 +268,11 @@ function render(){
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
   syncSortLabel();
-  const isHome = activeGroup === "all" && !activeCat && !kw && !bonsPlans;
+  const isHome = activeGroup === "all" && !activeCat && !kw && !bonsPlans && !under1E;
   homeHero.style.display = isHome ? "block" : "none";
   resultLayout.style.display = isHome ? "none" : "grid";
   catalogView.style.display = "block";
-  crumbEl.textContent = bonsPlans ? "Nos bons plans" : (activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label));
+  crumbEl.textContent = under1E ? "Moins de 1 €" : (bonsPlans ? "Nos bons plans" : (activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label)));
 
   const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   if(page > totalPages) page = totalPages;
@@ -308,6 +328,7 @@ function renderCats(){
       activeGroup = gid;
       activeCat = null;
       bonsPlans = false;
+      under1E = false;
       page = 1;
       btn.closest(".cat-group").classList.toggle("open");
       renderCats();
@@ -322,6 +343,7 @@ function renderCats(){
       activeGroup = btn.dataset.group;
       activeCat = btn.dataset.cat || null;
       bonsPlans = false;
+      under1E = false;
       page = 1;
       renderCats();
       render();
@@ -343,6 +365,7 @@ function goHome(){
   activeCat = null;
   search.value = "";
   bonsPlans = false;
+  under1E = false;
   sortEl.value = "pertinence";
   page = 1;
   renderCats();
@@ -356,6 +379,22 @@ function goBonsPlans(){
   activeCat = null;
   search.value = "";
   bonsPlans = true;
+  under1E = false;
+  sortEl.value = "price-asc";
+  page = 1;
+  renderCats();
+  render();
+  pushRoute();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function goUnder1E(){
+  closeDetail();
+  activeGroup = "all";
+  activeCat = null;
+  search.value = "";
+  bonsPlans = false;
+  under1E = true;
   sortEl.value = "price-asc";
   page = 1;
   renderCats();
@@ -368,6 +407,7 @@ function goCat(cat){
   const g = TREE.find(x => x.children.includes(cat));
   closeDetail();
   bonsPlans = false;
+  under1E = false;
   page = 1;
   if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
   renderCats();
@@ -535,6 +575,8 @@ const homeBrand = document.querySelector('[data-action="home"]');
 if(homeBrand) homeBrand.addEventListener("click", goHome);
 const bonsBtn = document.querySelector('[data-action="bonsplans"]');
 if(bonsBtn) bonsBtn.addEventListener("click", goBonsPlans);
+const under1All = document.getElementById("under1All");
+if(under1All) under1All.addEventListener("click", goUnder1E);
 const backTop = document.getElementById("backTop");
 if(backTop){
   const onBackTopScroll = () => backTop.classList.toggle("show", window.scrollY > 400);
@@ -553,6 +595,7 @@ document.querySelectorAll(".hero-mini[data-group]").forEach(el => {
 renderVedettes();
 renderTheme();
 renderPromos();
+renderUnder1();
 renderSideCats();
 renderRecos();
 renderCats();

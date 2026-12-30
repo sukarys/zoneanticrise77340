@@ -48,8 +48,34 @@ const TREE = [
 ];
 let activeGroup = "all";
 let activeCat = null;
+let detailIdx = null;
 
 function groupById(id){ return TREE.find(g => g.id === id); }
+
+function routeState(view, group, cat, idx){
+  return {view:view, group:group, cat:cat||null, idx:idx};
+}
+function hashFromState(s){
+  if(s.view==="detail") return "/p/"+s.idx;
+  if(s.view==="home") return "/";
+  return "/g/"+s.group+(s.cat?"/"+encodeURIComponent(s.cat):"");
+}
+function pushRoute(){
+  const s = routeState(
+    detailViewEl.style.display==="block" ? "detail" : (homeHero.style.display==="block" ? "home" : "list"),
+    activeGroup, activeCat, detailIdx
+  );
+  history.pushState(s, "", "#" + hashFromState(s));
+}
+function applyState(s){
+  if(!s){ s=routeState("home","all",null,null); }
+  if(s.view==="detail" && s.idx!=null){ openDetail(s.idx, false); return; }
+  activeGroup = s.group||"all";
+  activeCat = s.cat||null;
+  if(activeGroup==="all"){ search.value=""; }
+  closeDetail();
+  renderCats(); render();
+}
 
 function selectGroup(gid){
   closeDetail();
@@ -57,6 +83,7 @@ function selectGroup(gid){
   activeCat = null;
   renderCats();
   render();
+  pushRoute();
   grid.scrollIntoView({behavior:"smooth", block:"start"});
 }
 
@@ -208,6 +235,7 @@ function renderCats(){
       btn.closest(".cat-group").classList.toggle("open");
       renderCats();
       render();
+      pushRoute();
     });
   });
   catsEl.querySelectorAll(".cat-menu button").forEach(btn => {
@@ -218,6 +246,7 @@ function renderCats(){
       activeCat = btn.dataset.cat || null;
       renderCats();
       render();
+      pushRoute();
     });
   });
 }
@@ -236,6 +265,7 @@ function goHome(){
   search.value = "";
   renderCats();
   render();
+  pushRoute();
 }
 
 function goCat(cat){
@@ -244,9 +274,11 @@ function goCat(cat){
   if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
   renderCats();
   render();
+  pushRoute();
 }
 
-function openDetail(i){
+function openDetail(i, record){
+  detailIdx = i;
   const p = PRODUCTS[i];
   const related = PRODUCTS.map((x, idx) => ({x, idx}))
     .filter(o => o.x.cat === p.cat && o.idx !== i).slice(0, 12);
@@ -298,7 +330,10 @@ function openDetail(i){
   mainCrumbEl.style.display = "none";
   window.scrollTo(0, 0);
 
-  document.getElementById("detailBack").onclick = closeDetail;
+  document.getElementById("detailBack").onclick = () => {
+    if(history.state && history.state.view==="detail" && history.length>1) history.back();
+    else closeDetail();
+  };
   detailViewEl.querySelectorAll(".card").forEach(c => {
     c.onclick = () => openDetail(+c.dataset.idx);
   });
@@ -308,6 +343,7 @@ function openDetail(i){
       else goCat(l.dataset.cat);
     };
   });
+  if(record!==false) pushRoute();
 }
 
 const PROMOS = [
@@ -356,3 +392,6 @@ renderSideCats();
 renderRecos();
 renderCats();
 render();
+
+window.addEventListener("popstate", e => applyState(e.state));
+history.replaceState(routeState("home","all",null,null), "", "#/");

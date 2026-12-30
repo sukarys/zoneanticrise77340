@@ -195,6 +195,22 @@
   .promo-card .pc-name{font-weight:700;font-size:13px;line-height:1.35;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .promo-card .pc-price{font-size:18px;font-weight:900;color:var(--brand-dark)}
 
+  /* ===== Layout résultats : barre latérale + grille ===== */
+  .result-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+  .side-bar{display:flex;flex-direction:column;gap:18px;position:sticky;top:16px}
+  .side-promo{border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;min-height:190px;position:relative;overflow:hidden;text-align:center}
+  .side-promo.sp1{background:repeating-conic-gradient(from 0deg,#3f7d52 0 18deg,#2f5f3d 18deg 36deg)}
+  .side-promo .sp-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-weight:900;font-size:14px;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
+  .side-promo .sp-emoji{font-size:42px}
+  .side-promo .sp-title{font-weight:700;font-size:13.5px;line-height:1.3;max-width:160px}
+  .side-cats{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .side-title{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:10px}
+  .side-cat{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+  .side-cat:hover{background:var(--bg);color:var(--brand-dark)}
+  .side-cat .sc-ico{font-size:20px}
+  .result-main{min-width:0}
+  .recos{margin-top:28px}
+
   /* ===== Promo de la semaine — carrousel à rayons ===== */
   .promo{margin:20px 0 4px}
   .promo-viewport{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -261,6 +277,8 @@
     .hero-grid{grid-template-columns:1fr}
     .vedette-track{grid-template-columns:repeat(4,1fr)}
     .theme-banner{grid-template-columns:1fr}
+    .result-layout{grid-template-columns:1fr}
+    .side-bar{position:static}
   }
   @media (max-width:380px){
     .grid{grid-template-columns:1fr}
@@ -314,6 +332,7 @@
 
 <main class="wrap">
   <div id="listView">
+    <div id="homeHero">
     <div class="hero-grid">
       <div class="hero-side hero-left">
         <div class="hero-mini h1">
@@ -362,19 +381,29 @@
       <h2 class="section-title">Les promos</h2>
       <div class="promos-track" id="promosTrack"></div>
     </section>
+    </div><!-- /homeHero -->
 
-    <div id="catalogView">
-      <p class="intro">
-        <strong>Zone Anticrise 77340</strong> est votre magasin à Pontault-Combault, en Seine-et-Marne (77340).
-        Matériel de cuisine, alimentation et snacks, produits de ménage, hygiène et beauté, parfumerie,
-        linge de maison, textile, jouets et articles maison à prix justes. Retrouvez ci-dessous nos tarifs du jour (TTC).
-      </p>
-      <div class="toolbar">
-        <span class="count" id="count"></span>
+    <div id="resultLayout" class="result-layout">
+      <aside class="side-bar">
+        <div class="side-promo sp1" id="sidePromo"></div>
+        <div class="side-cats">
+          <h3 class="side-title">Catégories populaires</h3>
+          <div id="sideCats"></div>
+        </div>
+      </aside>
+      <div class="result-main">
+        <div id="catalogView">
+          <div class="toolbar">
+            <span class="count" id="count"></span>
+          </div>
+          <section class="grid" id="grid"></section>
+          <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
+        </div>
+        <section class="recos">
+          <h2 class="section-title">Vous aimerez aussi</h2>
+          <div class="promos-track" id="recoTrack"></div>
+        </section>
       </div>
-
-      <section class="grid" id="grid"></section>
-      <div class="empty" id="empty" style="display:none">Aucun produit ne correspond à votre recherche.</div>
     </div>
   </div>
   <div id="detailView" style="display:none"></div>
@@ -472,6 +501,11 @@ const mainCrumbEl= document.getElementById("mainCrumb");
 const vedetteTrack= document.getElementById("vedetteTrack");
 const themeBanner= document.getElementById("themeBanner");
 const promosTrack= document.getElementById("promosTrack");
+const homeHero= document.getElementById("homeHero");
+const resultLayout= document.getElementById("resultLayout");
+const sidePromo= document.getElementById("sidePromo");
+const sideCats= document.getElementById("sideCats");
+const recoTrack= document.getElementById("recoTrack");
 
 const CAT_EMOJI = {};
 PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
@@ -548,6 +582,40 @@ function renderPromos(){
 
 function fmtPrice(n){ return n.toFixed(2); }
 
+function renderSideCats(){
+  sideCats.innerHTML = TREE.filter(g => g.id !== "all").map(g => `
+    <div class="side-cat" data-group="${g.id}">
+      <span class="sc-ico">${g.icon}</span><span>${g.short||g.label}</span>
+    </div>`).join("");
+  sideCats.querySelectorAll(".side-cat").forEach(el => {
+    el.addEventListener("click", () => selectGroup(el.dataset.group));
+  });
+}
+
+function renderSidePromo(){
+  const p = PROMOS[0];
+  sidePromo.innerHTML = `<div class="sp-badge">${CURRENCY}${fmtPrice(p.price)}</div><div class="sp-emoji">${p.emoji}</div><div class="sp-title">${p.name}</div>`;
+}
+
+function renderRecos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  recoTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  recoTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}
+
 function render(){
   const kw = search.value.trim().toLowerCase();
   const grp = groupById(activeGroup);
@@ -560,7 +628,10 @@ function render(){
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
-  catalogView.style.display = (activeGroup !== "all" || activeCat || kw) ? "block" : "none";
+  const isHome = activeGroup === "all" && !activeCat && !kw;
+  homeHero.style.display = isHome ? "block" : "none";
+  resultLayout.style.display = isHome ? "none" : "grid";
+  catalogView.style.display = "block";
   crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
 
   grid.innerHTML = list.map(o => `
@@ -721,6 +792,7 @@ function showPromo(i){
   promoDots.querySelectorAll("button").forEach((d,k) => d.classList.toggle("active", k===pIdx));
 }
 renderPromo();
+renderSidePromo();
 document.getElementById("promoPrev").onclick = () => showPromo(pIdx-1);
 document.getElementById("promoNext").onclick = () => showPromo(pIdx+1);
 promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo(+b.dataset.i); };
@@ -735,6 +807,8 @@ grid.addEventListener("click", e => {
 renderVedettes();
 renderTheme();
 renderPromos();
+renderSideCats();
+renderRecos();
 renderCats();
 render();
 </script>

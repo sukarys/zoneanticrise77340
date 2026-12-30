@@ -1,4 +1,3 @@
-
 const CURRENCY = "€";
 const CAT_MAP = [
   ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
@@ -201,10 +200,7 @@ function renderSideCats(){
     const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
     const emoji = g.photo ? "" : `<span class="scc-emoji">${g.icon}</span>`;
     return `<div class="side-cat-card" data-group="${g.id}">
-      <div class="scc-media" ${bg}>
-        ${emoji}
-        <span class="scc-tag">${g.short||g.label}</span>
-      </div>
+      <div class="scc-media" ${bg}>${emoji}</div>
       <div class="scc-name">${g.label}</div>
     </div>`;
   }).join("");

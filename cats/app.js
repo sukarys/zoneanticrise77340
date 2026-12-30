@@ -1,3 +1,4 @@
+
 const CURRENCY = "€";
 const CAT_MAP = [
   ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
@@ -15,6 +16,7 @@ const PRODUCTS = CAT_MAP.flatMap(([cat, arr]) =>
 );
 
 const grid   = document.getElementById("grid");
+const paginationEl = document.getElementById("pagination");
 const catsEl = document.getElementById("cats");
 const search = document.getElementById("search");
 const countEl= document.getElementById("count");
@@ -61,10 +63,12 @@ const VED_ICONS = {
   maison: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg>",
   alimentation: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M9 3h6v3l1.5 3v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9L9 6z'/><path d='M9 12h6'/></svg>"
 };
+const PAGE_SIZE = 30;
 let activeGroup = "all";
 let activeCat = null;
 let detailIdx = null;
 let bonsPlans = false;
+let page = 1;
 
 function groupById(id){ return TREE.find(g => g.id === id); }
 
@@ -90,6 +94,7 @@ function applyState(s){
   activeGroup = s.group||"all";
   activeCat = s.cat||null;
   bonsPlans = !!s.bons;
+  page = 1;
   if(bonsPlans){ sortEl.value="price-asc"; }
   if(activeGroup==="all"){ search.value=""; }
   closeDetail();
@@ -101,6 +106,7 @@ function selectGroup(gid){
   activeGroup = gid;
   activeCat = null;
   bonsPlans = false;
+  page = 1;
   renderCats();
   render();
   pushRoute();
@@ -202,6 +208,24 @@ function renderRecos(){
   });
 }
 
+function pageNumbers(cur, total){
+  if(total <= 7) return Array.from({length: total}, (_, i) => i+1);
+  const keep = new Set([1, 2, cur-1, cur, cur+1, total-1, total].filter(n => n>=1 && n<=total));
+  const arr = [...keep].sort((a,b)=>a-b);
+  const out = [];
+  arr.forEach((n, i) => {
+    if(i>0 && n - arr[i-1] > 1) out.push("…");
+    out.push(n);
+  });
+  return out;
+}
+
+function goPage(p){
+  page = Math.max(1, p);
+  render();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
 function render(){
   const kw = search.value.trim().toLowerCase();
   const grp = groupById(activeGroup);
@@ -230,7 +254,11 @@ function render(){
   catalogView.style.display = "block";
   crumbEl.textContent = bonsPlans ? "Nos bons plans" : (activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label));
 
-  grid.innerHTML = sorted.map(o => `
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  if(page > totalPages) page = totalPages;
+  const pageItems = sorted.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE);
+
+  grid.innerHTML = pageItems.map(o => `
     <div class="card" data-idx="${o.i}">
       <div class="thumb">${o.p.emoji}</div>
       <div class="body">
@@ -242,6 +270,20 @@ function render(){
       </div>
     </div>
   `).join("");
+
+  if(sorted.length <= PAGE_SIZE){
+    paginationEl.style.display = "none";
+  } else {
+    paginationEl.style.display = "flex";
+    const nums = pageNumbers(page, totalPages);
+    paginationEl.innerHTML =
+      `<button data-pg="${page-1}" ${page<=1?"disabled":""} aria-label="Précédent">‹</button>` +
+      nums.map(n => n==="…" ? `<span class="pg-ellipsis">…</span>` : `<button data-pg="${n}" class="${n===page?"active":""}">${n}</button>`).join("") +
+      `<button data-pg="${page+1}" ${page>=totalPages?"disabled":""} aria-label="Suivant">›</button>`;
+    paginationEl.querySelectorAll("button[data-pg]").forEach(b => {
+      b.addEventListener("click", () => goPage(+b.dataset.pg));
+    });
+  }
 }
 
 function renderCats(){
@@ -266,6 +308,7 @@ function renderCats(){
       activeGroup = gid;
       activeCat = null;
       bonsPlans = false;
+      page = 1;
       btn.closest(".cat-group").classList.toggle("open");
       renderCats();
       render();
@@ -279,6 +322,7 @@ function renderCats(){
       activeGroup = btn.dataset.group;
       activeCat = btn.dataset.cat || null;
       bonsPlans = false;
+      page = 1;
       renderCats();
       render();
       pushRoute();
@@ -300,6 +344,7 @@ function goHome(){
   search.value = "";
   bonsPlans = false;
   sortEl.value = "pertinence";
+  page = 1;
   renderCats();
   render();
   pushRoute();
@@ -312,6 +357,7 @@ function goBonsPlans(){
   search.value = "";
   bonsPlans = true;
   sortEl.value = "price-asc";
+  page = 1;
   renderCats();
   render();
   pushRoute();
@@ -322,6 +368,7 @@ function goCat(cat){
   const g = TREE.find(x => x.children.includes(cat));
   closeDetail();
   bonsPlans = false;
+  page = 1;
   if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
   renderCats();
   render();
@@ -459,8 +506,8 @@ document.getElementById("promoNext").onclick = () => showPromo(pIdx+1);
 promoDots.onclick = e => { const b = e.target.closest("button"); if(b) showPromo(+b.dataset.i); };
 setInterval(() => showPromo(pIdx+1), 4500);
 
-search.addEventListener("input", () => { closeDetail(); render(); });
-sortEl.addEventListener("change", () => render());
+search.addEventListener("input", () => { closeDetail(); page = 1; render(); });
+sortEl.addEventListener("change", () => { page = 1; render(); });
 sortDDBtn.addEventListener("click", e => {
   e.stopPropagation();
   sortDD.classList.toggle("open");
@@ -469,6 +516,7 @@ sortDDMenu.querySelectorAll("button").forEach(b => {
   b.addEventListener("click", () => {
     sortEl.value = b.dataset.val;
     sortDD.classList.remove("open");
+    page = 1;
     render();
   });
 });

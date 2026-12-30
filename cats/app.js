@@ -50,29 +50,33 @@ const TREE = [
 let activeGroup = "all";
 let activeCat = null;
 let detailIdx = null;
+let bonsPlans = false;
 
 function groupById(id){ return TREE.find(g => g.id === id); }
 
-function routeState(view, group, cat, idx){
-  return {view:view, group:group, cat:cat||null, idx:idx};
+function routeState(view, group, cat, idx, bons){
+  return {view:view, group:group, cat:cat||null, idx:idx, bons:!!bons};
 }
 function hashFromState(s){
   if(s.view==="detail") return "/p/"+s.idx;
   if(s.view==="home") return "/";
+  if(s.bons) return "/bons-plans";
   return "/g/"+s.group+(s.cat?"/"+encodeURIComponent(s.cat):"");
 }
 function pushRoute(){
   const s = routeState(
     detailViewEl.style.display==="block" ? "detail" : (homeHero.style.display==="block" ? "home" : "list"),
-    activeGroup, activeCat, detailIdx
+    activeGroup, activeCat, detailIdx, bonsPlans
   );
   history.pushState(s, "", "#" + hashFromState(s));
 }
 function applyState(s){
-  if(!s){ s=routeState("home","all",null,null); }
+  if(!s){ s=routeState("home","all",null,null,false); }
   if(s.view==="detail" && s.idx!=null){ openDetail(s.idx, false); return; }
   activeGroup = s.group||"all";
   activeCat = s.cat||null;
+  bonsPlans = !!s.bons;
+  if(bonsPlans){ sortEl.value="price-asc"; }
   if(activeGroup==="all"){ search.value=""; }
   closeDetail();
   renderCats(); render();
@@ -82,6 +86,7 @@ function selectGroup(gid){
   closeDetail();
   activeGroup = gid;
   activeCat = null;
+  bonsPlans = false;
   renderCats();
   render();
   pushRoute();
@@ -201,11 +206,11 @@ function render(){
 
   countEl.textContent = `${list.length} produit${list.length > 1 ? "s" : ""}`;
   emptyEl.style.display = list.length ? "none" : "block";
-  const isHome = activeGroup === "all" && !activeCat && !kw;
+  const isHome = activeGroup === "all" && !activeCat && !kw && !bonsPlans;
   homeHero.style.display = isHome ? "block" : "none";
   resultLayout.style.display = isHome ? "none" : "grid";
   catalogView.style.display = "block";
-  crumbEl.textContent = activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label);
+  crumbEl.textContent = bonsPlans ? "Nos bons plans" : (activeGroup === "all" ? "Tous les produits" : (activeCat || grp.label));
 
   grid.innerHTML = sorted.map(o => `
     <div class="card" data-idx="${o.i}">
@@ -240,6 +245,7 @@ function renderCats(){
       closeDetail();
       activeGroup = gid;
       activeCat = null;
+      bonsPlans = false;
       btn.closest(".cat-group").classList.toggle("open");
       renderCats();
       render();
@@ -252,6 +258,7 @@ function renderCats(){
       closeDetail();
       activeGroup = btn.dataset.group;
       activeCat = btn.dataset.cat || null;
+      bonsPlans = false;
       renderCats();
       render();
       pushRoute();
@@ -271,14 +278,30 @@ function goHome(){
   activeGroup = "all";
   activeCat = null;
   search.value = "";
+  bonsPlans = false;
+  sortEl.value = "pertinence";
   renderCats();
   render();
   pushRoute();
 }
 
+function goBonsPlans(){
+  closeDetail();
+  activeGroup = "all";
+  activeCat = null;
+  search.value = "";
+  bonsPlans = true;
+  sortEl.value = "price-asc";
+  renderCats();
+  render();
+  pushRoute();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
 function goCat(cat){
   const g = TREE.find(x => x.children.includes(cat));
   closeDetail();
+  bonsPlans = false;
   if (g) { activeGroup = g.id; activeCat = cat; } else { activeGroup = "all"; activeCat = null; }
   renderCats();
   render();
@@ -393,8 +416,10 @@ viewSwitch.addEventListener("click", e => {
   grid.classList.remove("compact","list");
   if(b.dataset.view !== "grid") grid.classList.add(b.dataset.view);
 });
-const tendancesBtn = document.querySelector('[data-action="tendances"]');
-if(tendancesBtn) tendancesBtn.addEventListener("click", goHome);
+const homeBrand = document.querySelector('[data-action="home"]');
+if(homeBrand) homeBrand.addEventListener("click", goHome);
+const bonsBtn = document.querySelector('[data-action="bonsplans"]');
+if(bonsBtn) bonsBtn.addEventListener("click", goBonsPlans);
 mainCrumbEl.querySelector(".crumb-link").onclick = goHome;
 grid.addEventListener("click", e => {
   const c = e.target.closest(".card");
@@ -412,4 +437,4 @@ renderCats();
 render();
 
 window.addEventListener("popstate", e => applyState(e.state));
-history.replaceState(routeState("home","all",null,null), "", "#/");
+history.replaceState(routeState("home","all",null,null,false), "", "#/");

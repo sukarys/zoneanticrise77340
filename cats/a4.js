@@ -1,0 +1,30 @@
+const grid   = document.getElementById("grid");
+const paginationEl = document.getElementById("pagination");
+const catsEl = document.getElementById("cats");
+const search = document.getElementById("search");
+const countEl= document.getElementById("count");
+const sortEl = document.getElementById("sortSelect");
+const sortDD = document.getElementById("sortDD");
+const sortDDBtn = document.getElementById("sortDDBtn");
+const sortDDLabel = document.getElementById("sortDDLabel");
+const sortDDMenu = document.getElementById("sortDDMenu");
+const SORT_LABELS = { "pertinence":"Pertinence", "name-asc":"Nom, A à Z", "name-desc":"Nom, Z à A", "price-asc":"Prix, croissant", "price-desc":"Prix, décroissant" };
+function syncSortLabel(){
+  sortDDLabel.textContent = SORT_LABELS[sortEl.value] || sortEl.value;
+  sortDDMenu.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.val === sortEl.value));
+}
+const emptyEl= document.getElementById("empty");
+const catalogView= document.getElementById("catalogView");
+const crumbEl= document.getElementById("crumb");
+const listViewEl= document.getElementById("listView");
+const detailViewEl= document.getElementById("detailView");
+const mainCrumbEl= document.getElementById("mainCrumb");
+const vedetteTrack= document.getElementById("vedetteTrack");
+const themeBanner= document.getElementById("themeBanner");
+const promosTrack= document.getElementById("promosTrack");
+const under1Track= document.getElementById("under1Track");
+const homeHero= document.getElementById("homeHero");
+const resultLayout= document.getElementById("resultLayout");
+const sidePromo= document.getElementById("sidePromo");
+const sideCats= document.getElementById("sideCats");
+const recoTrack= document.getElementById("recoTrack");

@@ -1,3 +1,4 @@
+
 const CURRENCY = "€";
 const ALYA_DESC = {
   title: "ALYA — Diffuseur à bâtonnets · Reed Diffuser 100 ml",
@@ -18,6 +19,7 @@ const ALYA_DESC = {
     "Tenir hors de portée des enfants et des animaux."
   ]
 };
+const ALYA_IMG = {"8696601070270": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M2pBblopfoNLFxx5UGacvTvjngh", "8696601070379": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F1dmbszG1oAz5QxGSIwcoScCnSh", "8696601070232": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PTQHb9R6uoipqKxcWLMcSXabnMg", "8696601070300": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VPNEbpf9goaZldx1mBDcfGgunFb", "8696601070195": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bqkjb4FWLop2BHxr96Wcdv7zn9d", "8696601070218": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N8yibOgW1ogx7lx5g6xc2puYnMh", "8696601070348": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JQWYbORRpoam12xn54ZclYacnLd", "8696601070119": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z504btR5koGGvJxeubCcNzkcnUL", "8696601070393": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWXibILnxo1LZxxDQO4cH1nMnNS", "8696601070317": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UDlXbO1nHoPo69xRd1BcyBmynLh", "8696601070355": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJJfbVVzgo2UglxGEYHcA0tJnNh", "8696601107556": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IZ0SbVb6NoQ6xfxjZzhcRCRMnMe", "8696601107518": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T6ikbHdLoorRN9xIPpUcZynSniL", "8696601107563": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mwg8b9mUNoeRJ8xegUTcexStnFe", "8696601107532": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GTHNbHodZoBiQcxp3TIcz2Vrnxf", "8696601107587": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W3q9brw1zoFI4exzEqdc7v1yn6b", "8696601107549": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OMB5bsPLYoFWgVxnAW8cXifYnsg", "8696601107525": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LUefbwLScozH42xrE1gcwkl1nwc", "8696601107594": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KJ4ibTb0aoaIeSxG0M0cIXahnHh", "8696601107570": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7wobwESZoFrG3x2hV8cEcMTno0", "8696601107501": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L0gLbp4mLo92YzxEx5ScUovbnOg", "8696601070171": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/USvMbeXxjoS5h2xPq58cHcNCnOh"};
 const CAT_MAP = [
   ["Matériel de cuisine", [... CAT_1a, ... CAT_1b, ... CAT_1c, ... CAT_1d, ... CAT_1e, ... CAT_1f, ... CAT_1g, ... CAT_1h, ... CAT_1i, ... CAT_1j, ... CAT_1k, ... CAT_1l]],
   ["Alimentation & snacks", [... CAT_2a, ... CAT_2b, ... CAT_2c]],
@@ -307,7 +309,7 @@ function render(){
 
   grid.innerHTML = pageItems.map(o => `
     <div class="card" data-idx="${o.i}">
-      <div class="thumb">${o.p.emoji}</div>
+      <div class="thumb">${ALYA_IMG[o.p.ref] ? `<img src="${ALYA_IMG[o.p.ref]}" alt="${o.p.name}">` : o.p.emoji}</div>
       <div class="body">
         <div class="name">${o.p.name}</div>
         <div class="ref">Ref. ${o.p.ref}</div>
@@ -488,7 +490,7 @@ function openDetail(i, record){
     <div class="detail">
       <div class="detail-back"><button id="detailBack" type="button">← Retour</button></div>
       <div class="detail-grid">
-        <div class="detail-gallery"><div class="detail-main">${p.emoji}</div></div>
+        <div class="detail-gallery">${ALYA_IMG[p.ref] ? `<img class="detail-img" src="${ALYA_IMG[p.ref]}" alt="${p.name}">` : `<div class="detail-main">${p.emoji}</div>`}</div>
         <div class="detail-info">
           <h1>${p.name}</h1>
           <div class="detail-price">

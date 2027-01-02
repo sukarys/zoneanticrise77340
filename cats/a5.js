@@ -1,25 +1,76 @@
-const CAT_EMOJI = {};
-PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
+function applyState(s){
+  if(!s){ s=routeState("home","all",null,null,false); }
+  if(s.view==="detail" && s.idx!=null){ openDetail(s.idx, false); return; }
+  activeGroup = s.group||"all";
+  activeCat = s.cat||null;
+  bonsPlans = !!s.bons;
+  under1E = false;
+  page = 1;
+  if(bonsPlans){ sortEl.value="price-asc"; }
+  search.value = s.kw || "";
+  closeDetail();
+  renderCats(); render();
+}
 
-const TREE = [
-  {id:"all", label:"Tous", short:"Tous", icon:"🏠", photo:"", badge:"", children:[]},
-  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", photo:"", badge:"", children:["Matériel de cuisine"]},
-  {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", photo:"", badge:"", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
-  {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", photo:"", badge:"", children:["Alimentation & snacks"]},
-  {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", photo:"", badge:"", children:["Hygiène & beauté","Parfumerie"]},
-  {id:"jouets", label:"Jouets & loisirs", short:"Jouets", icon:"🧸", photo:"", badge:"", children:["Jouets & peluches"]},
-  {id:"menage", label:"Entretien & ménage", short:"Ménage", icon:"🧹", photo:"", badge:"", children:["Produits de ménage"]}
-];
-const FEATURED_IDS = ["cuisine","maison","alimentation"];
-const VED_ICONS = {
-  cuisine: "<svg class='cc-icon' viewBox='0 0 24 24'><circle cx='10' cy='12' r='6'/><path d='M16 12h5M3 12h2'/></svg>",
-  maison: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg>",
-  alimentation: "<svg class='cc-icon' viewBox='0 0 24 24'><path d='M9 3h6v3l1.5 3v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9L9 6z'/><path d='M9 12h6'/></svg>"
-};
-const PAGE_SIZE = 30;
-let activeGroup = "all";
-let activeCat = null;
-let detailIdx = null;
-let bonsPlans = false;
-let under1E = false;
-let page = 1;
+function selectGroup(gid){
+  closeDetail();
+  activeGroup = gid;
+  activeCat = null;
+  bonsPlans = false;
+  under1E = false;
+  page = 1;
+  renderCats();
+  render();
+  pushRoute();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderVedettes(){
+  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
+    const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
+    const icon = g.photo ? "" : (VED_ICONS[g.id] || `<span class="cc-emoji">${g.icon}</span>`);
+    return `<div class="cat-card" data-group="${g.id}">
+      <div class="cc-media" ${bg}>${icon}</div>
+      <div class="cc-name">${g.short||g.label}</div>
+    </div>`;
+  }).join("");
+  vedetteTrack.querySelectorAll(".cat-card").forEach(v => {
+    v.addEventListener("click", () => selectGroup(v.dataset.group));
+  });
+}
+
+function renderTheme(){
+  const g = groupById("cuisine");
+  const items = PRODUCTS.filter(p => g.children.includes(p.cat));
+  const min = Math.min(...items.map(p => p.price));
+  themeBanner.innerHTML = `
+    <div class="theme-left">
+      <span class="theme-eyebrow">${g.icon} ${g.label}</span>
+      <span class="theme-sub">Ustensiles, verrerie et accessoires de cuisine — ${items.length} articles à prix justes</span>
+    </div>
+    <div class="theme-right">
+      <div class="tr-emoji">${g.icon}</div>
+      <div class="tr-badge">Dès €${fmtPrice(min)}</div>
+      <div class="tr-size">${items.length} articles</div>
+    </div>`;
+  themeBanner.onclick = () => selectGroup(g.id);
+}
+
+function renderPromos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  promosTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  promosTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
+}

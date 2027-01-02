@@ -1,4 +1,3 @@
-
 const CURRENCY = "€";
 const ALYA_DESC = {
   title: "ALYA — Diffuseur à bâtonnets · Reed Diffuser 100 ml",

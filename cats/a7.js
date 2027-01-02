@@ -1,30 +1,17 @@
-function renderVedettes(){
-  vedetteTrack.innerHTML = TREE.filter(g => g.id !== "all").map(g => {
-    const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
-    const icon = g.photo ? "" : (VED_ICONS[g.id] || `<span class="cc-emoji">${g.icon}</span>`);
-    return `<div class="cat-card" data-group="${g.id}">
-      <div class="cc-media" ${bg}>${icon}</div>
-      <div class="cc-name">${g.short||g.label}</div>
-    </div>`;
-  }).join("");
-  vedetteTrack.querySelectorAll(".cat-card").forEach(v => {
-    v.addEventListener("click", () => selectGroup(v.dataset.group));
+function pageNumbers(cur, total){
+  if(total <= 7) return Array.from({length: total}, (_, i) => i+1);
+  const keep = new Set([1, 2, cur-1, cur, cur+1, total-1, total].filter(n => n>=1 && n<=total));
+  const arr = [...keep].sort((a,b)=>a-b);
+  const out = [];
+  arr.forEach((n, i) => {
+    if(i>0 && n - arr[i-1] > 1) out.push("…");
+    out.push(n);
   });
+  return out;
 }
 
-function renderTheme(){
-  const g = groupById("cuisine");
-  const items = PRODUCTS.filter(p => g.children.includes(p.cat));
-  const min = Math.min(...items.map(p => p.price));
-  themeBanner.innerHTML = `
-    <div class="theme-left">
-      <span class="theme-eyebrow">${g.icon} ${g.label}</span>
-      <span class="theme-sub">Ustensiles, verrerie et accessoires de cuisine — ${items.length} articles à prix justes</span>
-    </div>
-    <div class="theme-right">
-      <div class="tr-emoji">${g.icon}</div>
-      <div class="tr-badge">Dès €${fmtPrice(min)}</div>
-      <div class="tr-size">${items.length} articles</div>
-    </div>`;
-  themeBanner.onclick = () => selectGroup(g.id);
+function goPage(p){
+  page = Math.max(1, p);
+  render();
+  grid.scrollIntoView({behavior:"smooth", block:"start"});
 }

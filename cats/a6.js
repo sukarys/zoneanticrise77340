@@ -1,49 +1,68 @@
-function groupById(id){ return TREE.find(g => g.id === id); }
-
-function routeState(view, group, cat, idx, bons, kw){
-  return {view:view, group:group, cat:cat||null, idx:idx, bons:!!bons, kw:kw||""};
-}
-function hashFromState(s){
-  if(s.view==="detail") return "/p/"+s.idx;
-  if(s.view==="home") return "/";
-  if(s.bons) return "/bons-plans";
-  return "/g/"+s.group+(s.cat?"/"+encodeURIComponent(s.cat):"");
-}
-function currentState(){
-  return routeState(
-    detailViewEl.style.display==="block" ? "detail" : (homeHero.style.display==="block" ? "home" : "list"),
-    activeGroup, activeCat, detailIdx, bonsPlans, search.value.trim()
-  );
-}
-function pushRoute(){
-  history.pushState(currentState(), "", "#" + hashFromState(currentState()));
-}
-function replaceRoute(){
-  history.replaceState(currentState(), "", "#" + hashFromState(currentState()));
-}
-function applyState(s){
-  if(!s){ s=routeState("home","all",null,null,false); }
-  if(s.view==="detail" && s.idx!=null){ openDetail(s.idx, false); return; }
-  activeGroup = s.group||"all";
-  activeCat = s.cat||null;
-  bonsPlans = !!s.bons;
-  under1E = false;
-  page = 1;
-  if(bonsPlans){ sortEl.value="price-asc"; }
-  search.value = s.kw || "";
-  closeDetail();
-  renderCats(); render();
+function renderUnder1(){
+  const picks = PRODUCTS.filter(p => p.price < 1).slice(0, 12);
+  under1Track.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  under1Track.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
 }
 
-function selectGroup(gid){
-  closeDetail();
-  activeGroup = gid;
-  activeCat = null;
-  bonsPlans = false;
-  under1E = false;
-  page = 1;
-  renderCats();
-  render();
-  pushRoute();
-  grid.scrollIntoView({behavior:"smooth", block:"start"});
+function fmtPrice(n){ return n.toFixed(2); }
+
+function getFavs(){
+  try { return JSON.parse(localStorage.getItem("za_favoris")) || []; } catch(e) { return []; }
+}
+function isFav(ref){ return getFavs().includes(ref); }
+function toggleFav(ref){
+  const f = getFavs();
+  const i = f.indexOf(ref);
+  if(i >= 0){ f.splice(i, 1); } else { f.push(ref); }
+  localStorage.setItem("za_favoris", JSON.stringify(f));
+  return i < 0;
+}
+
+function renderSideCats(){
+  sideCats.innerHTML = TREE.filter(g => FEATURED_IDS.includes(g.id)).map(g => {
+    const bg = g.photo ? `style="background-image:url('${g.photo}')"` : "";
+    const emoji = g.photo ? "" : `<span class="scc-emoji">${g.icon}</span>`;
+    return `<div class="side-cat-card" data-group="${g.id}">
+      <div class="scc-media" ${bg}>${emoji}</div>
+      <div class="scc-name">${g.label}</div>
+    </div>`;
+  }).join("");
+  sideCats.querySelectorAll(".side-cat-card").forEach(el => {
+    el.addEventListener("click", () => selectGroup(el.dataset.group));
+  });
+}
+
+function renderSidePromo(){
+  const p = PROMOS[0];
+  sidePromo.dataset.group = p.group;
+  sidePromo.innerHTML = `<div class="sp-badge">${CURRENCY}${fmtPrice(p.price)}</div><div class="sp-emoji">${p.emoji}</div><div class="sp-title">${p.name}</div>`;
+}
+sidePromo.addEventListener("click", () => selectGroup(sidePromo.dataset.group));
+
+function renderRecos(){
+  const byCat = {};
+  PRODUCTS.forEach(p => { (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let picks = [];
+  Object.keys(byCat).forEach(c => { picks = picks.concat(byCat[c].slice(0, 2)); });
+  picks = picks.slice(0, 12);
+  recoTrack.innerHTML = picks.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<div class="promo-card" data-idx="${i}">
+      <div class="pc-thumb">${p.emoji}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-price">${CURRENCY}${fmtPrice(p.price)}</div>
+    </div>`;
+  }).join("");
+  recoTrack.querySelectorAll(".promo-card").forEach(c => {
+    c.addEventListener("click", () => openDetail(+c.dataset.idx));
+  });
 }

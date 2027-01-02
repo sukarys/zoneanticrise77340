@@ -5,7 +5,7 @@ PRODUCTS.forEach(p => { CAT_EMOJI[p.cat] = p.emoji; });
 
 const TREE = [
   {id:"all", label:"Tous", short:"Tous", icon:"🏠", photo:"", badge:"", children:[]},
-  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍳", photo:"", badge:"", children:["Matériel de cuisine"]},
+  {id:"cuisine", label:"Cuisine & art de la table", short:"Cuisine", icon:"🍲", photo:"", badge:"", children:["Matériel de cuisine"]},
   {id:"maison", label:"Maison & déco", short:"Maison & déco", icon:"🛏️", photo:"", badge:"", children:["Linge de maison","Textile & hiver","Maison & loisirs"]},
   {id:"alimentation", label:"Alimentation & snacks", short:"Alimentation", icon:"🍿", photo:"", badge:"", children:["Alimentation & snacks"]},
   {id:"hygiene", label:"Hygiène & beauté", short:"Hygiène & beauté", icon:"🧴", photo:"", badge:"", children:["Hygiène & beauté","Parfumerie"]},
